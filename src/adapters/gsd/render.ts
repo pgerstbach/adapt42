@@ -44,7 +44,7 @@ export function renderReadme(mapping: GsdMapping, docs: Docs): string {
     "`~/.claude/gsd-core/templates/` for Claude Code, rewritten per runtime by GSD's installer — and are",
     'referenced literally by its workflows. There is no',
     'resolution stack, config key or plugin surface that reaches them, so **this adapter does not change',
-    "the structure of GSD's documents** — unlike the OpenSpec, Spec Kit, BMAD and Kiro adapters.",
+    "the structure of GSD's documents** — Kiro also uses guidance rather than templates.",
     '',
     'What it does is add arc42 / req42 sections to the pull-request body, through',
     '`ship.pr_body_sections` — the surface GSD\'s own documentation describes as the way to add sections',
@@ -85,7 +85,10 @@ export function renderReadme(mapping: GsdMapping, docs: Docs): string {
       (doc) => `- ${doc.attribution} — ${doc.license}, upstream \`${doc.upstream.ref.slice(0, 10)}\``,
     ),
     '',
+    'Licence: https://creativecommons.org/licenses/by-sa/4.0/',
+    '',
     'Derived from arc42 and req42 and therefore distributed under CC BY-SA 4.0.',
+    'Changes were made: concepts were adapted into pull-request section prompts.',
     '',
   ].join('\n');
 }

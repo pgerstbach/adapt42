@@ -136,6 +136,8 @@ export function renderReadme(mapping: SpecKitMapping, style: Style, docs: Docs):
       (doc) => `- ${doc.attribution} — ${doc.license}, upstream \`${doc.upstream.ref.slice(0, 10)}\``,
     ),
     '',
+    'Licence: https://creativecommons.org/licenses/by-sa/4.0/',
+    '',
     'These templates are derived from arc42 and req42 and are therefore distributed under CC BY-SA 4.0.',
     'Changes were made: the AsciiDoc sources were converted to Markdown and regrouped into Spec Kit templates.',
     '',

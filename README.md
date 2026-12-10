@@ -2,10 +2,10 @@
 
 **arc42 and req42 templates for your spec-driven tooling.**
 
-Spec-driven development tools — OpenSpec, GitHub Spec Kit, BMAD, Kiro — each ship their own document
-structure. adapt42 replaces that structure with [arc42](https://arc42.org) for architecture and
-[req42](https://req42.de) for requirements, so the artifacts your AI agent produces follow templates
-your organisation already knows.
+Spec-driven development tools each have their own document structures. adapt42 brings
+[arc42](https://arc42.org) architecture and [req42](https://req42.de) requirements guidance into
+those workflows. Depending on the tool, an adapter provides templates, adds sections to existing
+templates, supplies agent guidance, or adds traceability sections to pull requests.
 
 Each tool has its own, incompatible extension mechanism. adapt42 keeps one tool-agnostic core and
 generates a native bundle per tool: an OpenSpec *schema*, a Spec Kit *preset*, and so on.
@@ -13,7 +13,7 @@ generates a native bundle per tool: an OpenSpec *schema*, a Spec Kit *preset*, a
 > **Status: early.** Five adapters exist; three are verified against the real tools and two are noted
 > in the table. A manual test with an agent is under way for OpenSpec only, and there is no
 > installer — install by copying a folder, as described below. What is still open is listed under
-> [Open points](#open-points).
+> [Open points](docs/roadmap.md).
 
 ## Supported tools
 
@@ -26,59 +26,76 @@ generates a native bundle per tool: an OpenSpec *schema*, a Spec Kit *preset*, a
 | [GSD](https://github.com/open-gsd/gsd-core) | `ship.pr_body_sections` in `.planning/config.json` — pull-request sections only | ⚠️ built; PR traceability, **not** document structure | ⏳ not started | ⏳ open |
 
 **Tool check** — the tool itself loads and accepts the adapter. **Manual test** — an agent writes real
-documents with it; see [Manual end-to-end tests](#manual-end-to-end-tests). **Fine-tuning** — which
-arc42 / req42 section goes where and how the guidance is worded; see [Fine-tuning](#fine-tuning).
+documents with it; see [Manual end-to-end tests](docs/roadmap.md#manual-end-to-end-tests). **Fine-tuning** — which
+arc42 / req42 section goes where and how the guidance is worded; see [Fine-tuning](docs/roadmap.md#fine-tuning).
 
 ## Install
 
-Copy the adapter folder for your tool into your project.
+You need Git and an existing project with the relevant tool installed and initialized. Clone adapt42
+and set the two paths below; replace `/path/to/your-project` with your project's absolute path:
+
+```bash
+git clone https://github.com/pgerstbach/adapt42.git
+ADAPT42="$(cd adapt42 && pwd)"
+PROJECT="/path/to/your-project"
+```
+
+Run the following commands in the same shell. Choose one adapter. Review existing files before
+copying: these commands can overwrite files with the same names. The examples install the style with
+guidance; see [Styles](#styles) for the alternative.
 
 **OpenSpec**
 
 ```bash
-mkdir -p <your-project>/openspec/schemas
-cp -r adapters/openspec/arc42-req42 <your-project>/openspec/schemas/
+mkdir -p "$PROJECT/openspec/schemas"
+cp -r "$ADAPT42/adapters/openspec/arc42-req42" "$PROJECT/openspec/schemas/"
 ```
 
-```yaml
-# openspec/config.yaml
-schema: arc42-req42
-```
+Set `schema: arc42-req42` in `$PROJECT/openspec/config.yaml`, preserving any existing settings.
+Then validate from the target project:
 
 ```bash
+cd "$PROJECT"
 openspec schema validate
 ```
 
-**Spec Kit**
+**Spec Kit** — run from the target project, using the absolute path to the cloned preset:
 
 ```bash
-specify preset add --dev adapters/speckit/arc42-req42
+cd "$PROJECT"
+specify preset add --dev "$ADAPT42/adapters/speckit/arc42-req42"
+specify preset resolve spec-template
 ```
 
 **BMAD**
 
 ```bash
-cp -r adapters/bmad/arc42-req42/_bmad/. <your-project>/_bmad/
+cp -r "$ADAPT42/adapters/bmad/arc42-req42/_bmad/." "$PROJECT/_bmad/"
 ```
 
-**Kiro**
+**Kiro** — steering guidance only:
 
 ```bash
-mkdir -p <your-project>/.kiro/steering
-cp adapters/kiro/arc42-req42/dev.kiro/steering/*.md <your-project>/.kiro/steering/
+mkdir -p "$PROJECT/.kiro/steering"
+cp "$ADAPT42"/adapters/kiro/arc42-req42/dev.kiro/steering/*.md "$PROJECT/.kiro/steering/"
 ```
 
-If you use OpenSpec inside Kiro, prefer the OpenSpec adapter: Kiro is one of the harnesses OpenSpec
-supports, and there the schema supplies real templates rather than guidance.
+If you use OpenSpec inside Kiro, prefer the OpenSpec adapter: its schema supplies templates.
 
-**GSD** — pull-request sections only; GSD's planning documents keep their own structure.
+**GSD** — pull-request sections only; planning documents keep their own structure:
 
 ```bash
+cd "$PROJECT"
 gsd-tools query config-set ship.pr_body_sections \
-  "$(cat adapters/gsd/arc42-req42/pr-body-sections.json)"
+  "$(cat "$ADAPT42/adapters/gsd/arc42-req42/pr-body-sections.json")"
 ```
 
-Each adapter folder has its own README with the exact steps and a verification command.
+The adapters contain material derived from arc42 and req42, licensed under CC BY-SA 4.0. When
+copying files or sections into a project, keep the corresponding adapter README's attribution and
+change notice with them, together with a link to the [licence text](https://creativecommons.org/licenses/by-sa/4.0/).
+For example, copy the relevant adapter README into your project as `adapt42-attribution.md` and
+retain it when redistributing the adapted material. See [Licence and attribution](#licence-and-attribution).
+Each adapter README also has tool-specific installation and verification details.
 
 ## Styles
 
@@ -166,107 +183,9 @@ somewhere else:
 
 ## Open points
 
-### Manual end-to-end tests
-
-The tool check in the table above shows that a tool accepts an adapter, as far as such a check
-exists. Whether the documents an agent writes actually follow arc42 and req42 is only being
-observed for OpenSpec so far. These tests answer that.
-
-- [ ] **OpenSpec** *(in progress)* — install the schema, create a change and let the agent write
-  `proposal` and `design`. Check they follow req42 and arc42 *(confirmed)*, and that
-  `openspec validate` and `openspec archive` still work, since delta specs and tasks keep OpenSpec's
-  own format *(not yet checked)*. Test through the *propose* or
-  *continue* workflow, not *onboard*: the onboarding tutorial drafts its proposal from built-in text
-  and shows OpenSpec's default sections whatever the schema says. `openspec instructions proposal
-  --change <name> --json` shows exactly what reaches the agent, whichever AI tool runs it.
-- [ ] **Spec Kit** — `specify preset add`, then `/speckit.specify` and `/speckit.plan`. Check the
-  req42 and arc42 blocks are appended and filled in, and that `/speckit.tasks` is unaffected.
-- [ ] **BMAD** — copy the overrides and run `bmad-architecture` and `bmad-prd`. Check the spine follows
-  arc42 while keeping its frontmatter and `AD` blocks, and that later skills still find the documents
-  through `companions`.
-- [ ] **Kiro** — the one adapter not yet run inside its tool. Install it as a Power *and* by copying
-  the steering files. Check each file loads only while its artifact is being written, and that
-  acceptance criteria stay in EARS.
-- [ ] **GSD** — `config-set` the sections and run `/gsd-ship`. Check enabled sections appear, disabled
-  ones do not, and `source` carries real content over when the heading exists.
-- [ ] **Styles** — compare `plain` with `with-help` on the same change, including with a local model on
-  a small context window, which is the case `plain` exists for.
-
-### Fine-tuning
-
-The manual tests show whether an adapter works; they do not yet show whether the result is good.
-That is a methodology question, and most of it lives in `mappings/` rather than in code:
-
-- **What goes where** — which arc42 / req42 sections become headings in which artifact, and which
-  only reach the agent as guidance.
-- **Guidance wording** — which upstream labels reach the agent, and what adapt42 adds around them,
-  such as asking the user for stakeholders or metrics instead of inventing them.
-- **Depth per artifact** — how much of a section a single change should fill, rather than a full
-  arc42 or req42 document every time.
-
-Not started for any adapter. OpenSpec comes first, because its manual test is furthest along.
-
-### Installer
-
-Deliberately not built yet. Every target tool already needs a terminal to install, so an installer
-would not lower the barrier for anyone able to use the tool at all. And the adapters are committed
-project files: installed once per project, usually by a developer, after which the whole team —
-analysts included — works with them without installing anything.
-
-What copying cannot do is edit files, and that is where an installer would earn its place:
-
-- detect which supported tools a project uses
-- merge into existing configuration safely — `schema:` into OpenSpec's `config.yaml`,
-  `ship.pr_body_sections` into GSD's `.planning/config.json` — instead of asking people to hand-edit it
-- update an installed adapter when upstream arc42 / req42 or a mapping changes
-- pick a style without knowing which folder it lives in
-
-If it is built, it should run as `npx adapt42` rather than a global install, keep the committed
-folders as the fallback, and follow the manual tests — so that it automates a flow people have
-actually walked rather than one we imagine.
-
-### Guides for the target audiences
-
-The adapter READMEs cover installation, which is a developer's one-off task. Nothing covers the work
-that follows yet, and that is where most of the intended audience sits.
-
-- **Business analysts and requirements engineers** — how to write a req42 goal, stakeholder list or
-  quality requirement inside each tool so the agent picks it up. This is where arc42 and req42
-  knowledge meets the tool, and it matters more than any installer.
-- **Architects** — how to keep arc42 decisions, building blocks and risks current through a
-  spec-driven workflow, including what the GSD pull-request sections ask for.
-- **Developers setting it up** — one page comparing the tools and what each adapter can and cannot
-  change, so a team picks the right one before installing anything.
-
-### German
-
-Both upstreams maintain German, and the parser already copes with it: the help attributes
-(`arc42help`, `req42help`) are the same in both languages. Adding DE starts with one entry in
-`upstream.json`, but it does not end there, because upstream translates its guidance labels. Each
-mapping's `instructionLabels` has to learn the German ones — otherwise the German guidance is dropped
-without an error, and `build:core` does not notice, since it only checks that guidance exists:
-
-| English | German | Reaches the agent |
-| --- | --- | --- |
-| `Contents`, `Content` | `Inhalt` | yes |
-| `Form` | `Form` | yes |
-| `Structure` | `Struktur` | yes |
-| `Examples` | `Beispiele` | yes |
-| `Notations/Tools` (req42) | `Notationen/Tools` | yes |
-| `Motivation` | `Motivation` | no |
-| `Further Information` | `Weiterführende Informationen`, once `Weitere Informationen` | no |
-
-arc42's German sources use the same filenames as the English ones; req42's are named in German
-(`01_Visionen-Ziele.adoc`). That changes the section ids derived from filenames, but not the
-mappings, which refer to sections by number.
-
-### Further
-
-- **GSD upstream** — propose a template resolution stack to gsd-core, citing OpenSpec's and Spec
-  Kit's, with GSD's own `ship.pr_body_sections` as evidence that project-level templating fits its
-  design.
-- **Upstream licence detection** — `arc42-template` and `req42-framework` state their licence in their
-  own words, so GitHub shows `NOASSERTION`. Adding the verbatim CC BY-SA 4.0 text would fix that.
+The adapters are experimental. End-to-end tests, fine-tuning, an installer and audience guides are
+still open; the OpenSpec manual test is only partially complete. See the [roadmap](docs/roadmap.md)
+for the current checks and limitations.
 
 ## Development
 

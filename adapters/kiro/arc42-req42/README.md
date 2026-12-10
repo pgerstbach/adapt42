@@ -52,5 +52,7 @@ compete, so the criteria stay in EARS inside the req42 sections.
 - arc42 by Gernot Starke and Peter Hruschka, https://arc42.org — CC-BY-SA-4.0, upstream `8dff0d9b1f`
 - req42 by Peter Hruschka and Markus Meuten, https://req42.de — CC-BY-SA-4.0, upstream `71e2ec8c33`
 
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+
 These documents are derived from arc42 and req42 and are therefore distributed under CC BY-SA 4.0.
 Changes were made: the AsciiDoc sources were converted to Markdown and regrouped into steering files.

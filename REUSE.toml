@@ -13,6 +13,7 @@ path = [
   "mappings/**",
   ".github/**",
   "README.md",
+  "docs/**",
   "CLAUDE.md",
   "package.json",
   "package-lock.json",
