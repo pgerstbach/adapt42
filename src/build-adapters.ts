@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, mkdtempSync, readdirSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { TemplateDoc } from './core/model.js';
@@ -21,6 +21,7 @@ import { validateSections } from './adapters/gsd/validate.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LANGUAGE = 'en';
+let outputRoot = '';
 
 function loadDocs(): Docs {
   const docs: Docs = {};
@@ -33,7 +34,7 @@ function loadDocs(): Docs {
 }
 
 function prepare(tool: string, id: string, ...subdirs: string[]): string {
-  const outDir = join(root, 'adapters', tool, id);
+  const outDir = join(outputRoot, tool, id);
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
   for (const subdir of subdirs) mkdirSync(join(outDir, subdir), { recursive: true });
@@ -161,17 +162,43 @@ function buildGsd(docs: Docs, failures: string[]): void {
 function main(): void {
   const docs = loadDocs();
   const failures: string[] = [];
+  const scratch = join(root, '.tmp');
+  mkdirSync(scratch, { recursive: true });
+  const stage = mkdtempSync(join(scratch, 'adapters-'));
+  outputRoot = join(stage, 'new');
 
-  buildOpenSpec(docs, failures);
-  buildSpecKit(docs, failures);
-  buildBmad(docs, failures);
-  buildKiro(docs, failures);
-  buildGsd(docs, failures);
+  try {
+    buildOpenSpec(docs, failures);
+    buildSpecKit(docs, failures);
+    buildBmad(docs, failures);
+    buildKiro(docs, failures);
+    buildGsd(docs, failures);
+    if (failures.length) throw new Error(`Adapter validation failed:\n${failures.map((p) => `  - ${p}`).join('\n')}`);
 
-  if (failures.length) {
-    console.error('\nAdapter validation failed:');
-    failures.forEach((problem) => console.error(`  - ${problem}`));
-    process.exit(1);
+    // Swap only after every adapter is valid. Roll back earlier swaps if a later one fails.
+    const installed: { dest: string; backup: string; hadOld: boolean }[] = [];
+    try {
+      for (const tool of readdirSync(outputRoot)) {
+        for (const id of readdirSync(join(outputRoot, tool))) {
+          const dest = join(root, 'adapters', tool, id);
+          const backup = join(stage, 'old', tool, id);
+          mkdirSync(dirname(dest), { recursive: true });
+          mkdirSync(dirname(backup), { recursive: true });
+          const hadOld = existsSync(dest);
+          if (hadOld) renameSync(dest, backup);
+          installed.push({ dest, backup, hadOld });
+          renameSync(join(outputRoot, tool, id), dest);
+        }
+      }
+    } catch (error) {
+      for (const { dest, backup, hadOld } of installed.reverse()) {
+        rmSync(dest, { recursive: true, force: true });
+        if (hadOld) renameSync(backup, dest);
+      }
+      throw error;
+    }
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
   }
 }
 

@@ -70,6 +70,14 @@ describe('loadGsdMapping', () => {
     expect(mapping.sections).toHaveLength(5);
   });
 
+  it('marks missing quality, risk and assumption data as unassessed', () => {
+    const output = JSON.parse(renderSections(mapping, docs([section(5, 'Building Block View'), section(6, 'Runtime View'), section(7, 'Deployment View'), section(8, 'Cross-cutting Concepts'), section(9, 'Architecture Decisions')]))) as { heading: string; fallback?: string }[];
+    expect(output.find((item) => item.heading.startsWith('Quality'))?.fallback).toContain('not assessed');
+    const risks = output.find((item) => item.heading.startsWith('Risks'))?.fallback;
+    expect(risks).toContain('Risks: not assessed');
+    expect(risks).toContain('Assumptions: not assessed');
+  });
+
   it('enables the phase-level sections and seeds the milestone ones off', () => {
     const enabled = mapping.sections.filter((item) => item.enabled).map((item) => item.heading);
     expect(enabled).toHaveLength(3);

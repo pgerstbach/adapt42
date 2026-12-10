@@ -6,6 +6,8 @@ export type ParseOptions = {
   /** `arc42help` or `req42help` — the conditional wrapping upstream guidance. */
   helpAttribute: string;
   sourceFile: string;
+  /** Optional pinned upstream image directory. */
+  imageBaseUrl?: string;
 };
 
 const HEADING = /^(={2,6})[ \t]+(.*)$/;
@@ -161,7 +163,8 @@ export function parseSection(source: string, opts: ParseOptions): TemplateSectio
     const image = BLOCK_IMAGE.exec(line);
     if (image) {
       flush();
-      const ref: ImageRef = { path: image[1]!, alt: image[2]!.replace(/^"|"$/g, '') || null };
+      const imagePath = opts.imageBaseUrl ? `${opts.imageBaseUrl}/${image[1]}` : image[1]!;
+      const ref: ImageRef = { path: imagePath, alt: image[2]!.replace(/^"|"$/g, '') || null };
       push(`![${ref.alt ?? ''}](${ref.path})`, ref);
       continue;
     }

@@ -44,13 +44,13 @@ sections:
   - heading: Quality Requirements (req42)
     enabled: true
     source: "REQUIREMENTS.md ## Quality Requirements || PLAN.md ## Quality Requirements"
-    fallback: "- No quality requirement affected by this change."
+    fallback: "- Quality impact: not assessed."
     note: Which quality requirements the change affects — GSD's Verification section reports whether tests passed, not which qualities were at stake.
 
   - heading: Risks & Assumptions (req42)
     enabled: true
     source: "PLAN.md ## Risks || PLAN.md ## Assumptions"
-    fallback: "- Risks: none identified.\n- Assumptions: none taken."
+    fallback: "- Risks: not assessed.\n- Assumptions: not assessed."
     note: GSD recommends a Risks & Dependencies section at onboarding; this is that section, anchored in req42 section 12.
 
   # Seeded but off by default: these matter at milestone level more than on a

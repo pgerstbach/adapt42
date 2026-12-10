@@ -101,6 +101,13 @@ describe('parseSection', () => {
     expect(section.children[0]?.guidance[0]?.markdown).toEqual(['The top three quality goals.']);
   });
 
+  it('resolves images against a pinned upstream image directory', () => {
+    const section = parseSection('== Section\nifdef::arc42help[]\nimage::diagram.png["Example"]\nendif::arc42help[]', {
+      helpAttribute: 'arc42help', sourceFile: '01_example.adoc', imageBaseUrl: 'https://example.test/commit/EN/images',
+    });
+    expect(section.guidance[0]?.markdown).toContain('![Example](https://example.test/commit/EN/images/diagram.png)');
+  });
+
   it('records block images inside guidance', () => {
     const section = parse(
       [

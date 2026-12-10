@@ -14,6 +14,7 @@ type UpstreamEntry = {
   attribution: string;
   helpAttribute: string;
   languages: string[];
+  imagePath?: string;
 };
 
 const EXPECTED_SECTIONS = 12;
@@ -53,6 +54,9 @@ function buildDoc(family: Family, language: string, cfg: UpstreamEntry): Templat
       parseSection(readFileSync(join(dir, file), 'utf8'), {
         helpAttribute: cfg.helpAttribute,
         sourceFile: file,
+        ...(cfg.imagePath
+          ? { imageBaseUrl: `${cfg.repo.replace(/\.git$/, '')}/raw/${cfg.ref}/${cfg.imagePath.replace('{lang}', language)}` }
+          : {}),
       }),
     );
 
@@ -72,6 +76,7 @@ function main(): void {
   mkdirSync(outDir, { recursive: true });
 
   const failures: string[] = [];
+  const pending: { out: string; content: string }[] = [];
 
   for (const [family, cfg] of Object.entries(upstream) as [Family, UpstreamEntry][]) {
     for (const language of cfg.languages) {
@@ -80,11 +85,11 @@ function main(): void {
       problems.forEach((problem) => failures.push(`${family}/${language}: ${problem}`));
 
       const out = join(outDir, `${family}.${language.toLowerCase()}.json`);
-      writeFileSync(out, `${JSON.stringify(doc, null, 2)}\n`);
+      pending.push({ out, content: `${JSON.stringify(doc, null, 2)}\n` });
 
       const guidanceBlocks = doc.sections.reduce((sum, section) => sum + section.guidance.length, 0);
       console.log(
-        `${family}/${language}: ${doc.sections.length} sections, ${guidanceBlocks} guidance blocks -> core/${family}.${language.toLowerCase()}.json`,
+        `${family}/${language}: ${doc.sections.length} sections, ${guidanceBlocks} guidance blocks, prepared core/${family}.${language.toLowerCase()}.json`,
       );
     }
   }
@@ -94,6 +99,7 @@ function main(): void {
     failures.forEach((failure) => console.error(`  - ${failure}`));
     process.exit(1);
   }
+  for (const { out, content } of pending) writeFileSync(out, content);
 }
 
 main();

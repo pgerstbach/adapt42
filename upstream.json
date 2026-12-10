@@ -7,6 +7,7 @@
     "attribution": "arc42 by Gernot Starke and Peter Hruschka, https://arc42.org",
     "helpAttribute": "arc42help",
     "sectionPath": "{lang}/adoc",
+    "imagePath": "{lang}/images",
     "licensePath": "LICENSE.txt",
     "languages": ["EN"],
     "sparse": ["/*/adoc/", "/LICENSE.txt"]

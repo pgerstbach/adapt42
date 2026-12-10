@@ -85,7 +85,7 @@ In analogy to a house this is the *floor plan*.
 Form: The building block view is a hierarchical collection of black boxes and white boxes
 (see figure below) and their descriptions.
 
-![Hierarchy of building blocks](05_building_blocks-EN.png)
+![Hierarchy of building blocks](https://github.com/arc42/arc42-template/raw/8dff0d9b1f9640684df8c3bbcdc2ee45f989ca0f/EN/images/05_building_blocks-EN.png)
 
 **Level 1** is the white box description of the overall system together with black
 box descriptions of all contained building blocks.
@@ -343,7 +343,7 @@ Content: This section describes crosscutting concepts (practices, patterns, regu
 Such concepts are often related to multiple building blocks.
 They may include many different topics, such as the topics shown in the following diagram:
 
-![Possible topics for crosscutting concepts](08-concepts-EN.drawio.png)
+![Possible topics for crosscutting concepts](https://github.com/arc42/arc42-template/raw/8dff0d9b1f9640684df8c3bbcdc2ee45f989ca0f/EN/images/08-concepts-EN.drawio.png)
 
 Form: The form can be varied:
 
