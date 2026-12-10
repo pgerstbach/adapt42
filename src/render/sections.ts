@@ -68,19 +68,74 @@ export function headingLabel(numbering: string): string {
   return numbering.includes('.') ? numbering : `${numbering}.`;
 }
 
+export type GuidanceEntry = { numbering: string; node: TemplateNode; texts: string[] };
+
+/** The guidance of a node and everything nested under it, in document order. */
+export function collectGuidance(node: TemplateNode, numbering: string, labels: string[]): GuidanceEntry[] {
+  const texts = guidanceText(node, labels);
+  return [
+    ...(texts.length > 0 ? [{ numbering, node, texts }] : []),
+    ...node.children.flatMap((child, index) => collectGuidance(child, `${numbering}.${index + 1}`, labels)),
+  ];
+}
+
+/** `guidanceOnly` sections: background for the agent that adds no headings. */
+export function backgroundGuidance(refs: SectionRef[], docs: Docs, labels: string[]): GuidanceEntry[] {
+  return refs.flatMap((ref) => {
+    const section = lookupSection(docs, ref);
+    return collectGuidance(section, String(section.number), labels);
+  });
+}
+
+const LIST_ITEM = /^\s*(?:-|\d+\.)\s+/;
+/** Markdown that only works when it starts on a line of its own. */
+const BLOCK_START = /^\s*(?:-\s|\d+\.\s|\||!\[)/;
+
+/**
+ * The opening sentence of the first paragraph, which upstream often wraps over
+ * several lines. A sentence that only introduces a list ("The deployment view
+ * describes:") says nothing by itself, so the list items are appended to it.
+ */
 export function firstSentence(text: string): string | null {
-  const paragraph = text.split('\n').find((line) => line.trim() && !line.trim().startsWith('!['));
-  if (!paragraph) return null;
-  const sentence = paragraph.trim().split(/(?<=[.!?])\s+(?=[A-Z])/)[0]!.trim();
+  const lines = text.split('\n').filter((line) => !line.trim().startsWith('!['));
+  const start = lines.findIndex((line) => line.trim());
+  if (start === -1) return null;
+
+  let end = start;
+  while (end < lines.length && lines[end]!.trim() && (end === start || !LIST_ITEM.test(lines[end]!))) end += 1;
+  const paragraph = lines
+    .slice(start, end)
+    .map((line) => line.trim())
+    .join(' ');
+  let sentence = paragraph.split(/(?<=[.!?])\s+(?=[A-Z])/)[0]!.trim();
+
+  if (sentence.endsWith(':')) {
+    const items: string[] = [];
+    let wraps = false;
+    for (const line of lines.slice(end)) {
+      if (LIST_ITEM.test(line)) items.push(line.replace(LIST_ITEM, '').trim());
+      else if (line.trim() && wraps) items.push(`${items.pop()} ${line.trim()}`);
+      else if (line.trim()) break;
+      wraps = items.length > 0 && Boolean(line.trim());
+    }
+    const list = items.map((item) => item.replace(/(?:[,;.]| and)$/, '')).join('; ');
+    if (list) sentence = `${sentence} ${list}`;
+  }
+
   return sentence.length > 220 ? `${sentence.slice(0, 217)}...` : sentence;
+}
+
+function labelled(label: string | null, markdown: string[], format: (label: string) => string): string {
+  const text = markdown.join('\n\n');
+  if (!label) return text;
+  return `${format(label)}${BLOCK_START.test(text) ? '\n\n' : ' '}${text}`;
 }
 
 function guidanceComment(node: TemplateNode, options: SectionRenderOptions): string | null {
   if (options.guidance === 'none') return null;
 
   if (options.guidance === 'sentence') {
-    const hint = guidanceText(node, HINT_LABELS)[0];
-    const sentence = hint ? firstSentence(hint) : null;
+    const sentence = firstSentence(guidanceText(node, HINT_LABELS).join('\n\n'));
     return sentence ? comment(sentence) : null;
   }
 
@@ -88,13 +143,9 @@ function guidanceComment(node: TemplateNode, options: SectionRenderOptions): str
   if (blocks.length === 0) return null;
 
   if (options.guidance === 'prose') {
-    return blocks
-      .map((block) => (block.label ? `**${block.label}:** ${block.markdown.join('\n\n')}` : block.markdown.join('\n\n')))
-      .join('\n\n');
+    return blocks.map((block) => labelled(block.label, block.markdown, (label) => `**${label}:**`)).join('\n\n');
   }
-  return comment(
-    blocks.map((block) => (block.label ? `${block.label}: ${block.markdown.join('\n\n')}` : block.markdown.join('\n\n'))).join('\n\n'),
-  );
+  return comment(blocks.map((block) => labelled(block.label, block.markdown, (label) => `${label}:`)).join('\n\n'));
 }
 
 export function renderSectionTree(

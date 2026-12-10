@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check that core/ and adapters/ are up to date
+        run: |
+          npm run build:core
+          npm run build:adapters
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+      - name: Check licensing
+        run: pipx run --spec "reuse[charset-normalizer]" reuse lint

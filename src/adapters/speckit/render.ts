@@ -1,7 +1,13 @@
 import { stringify } from 'yaml';
 import type { SpecKitMapping, TargetPlan } from '../../mapping/speckit.js';
 import { hasHelp, type Style } from '../../mapping/shared.js';
-import { comment, guidanceText, lookupSection, renderSections, type Docs } from '../../render/sections.js';
+import {
+  backgroundGuidance,
+  comment,
+  headingLabel,
+  renderSections,
+  type Docs,
+} from '../../render/sections.js';
 
 export function templateFileFor(target: TargetPlan): string {
   return `templates/${target.template}.md`;
@@ -16,11 +22,9 @@ export function renderTargetTemplate(target: TargetPlan, docs: Docs, style: Styl
   const out: string[] = [comment(`Added by the ${style.id} preset (adapt42).`), `## ${target.heading}`];
 
   if (includeHelp && target.guidanceOnly.length > 0) {
-    const background = target.guidanceOnly.flatMap((ref) => {
-      const section = lookupSection(docs, ref);
-      const texts = guidanceText(section, labels);
-      return texts.length > 0 ? [`${section.number}. ${section.title}\n\n${texts.join('\n\n')}`] : [];
-    });
+    const background = backgroundGuidance(target.guidanceOnly, docs, labels).map(
+      ({ numbering, node, texts }) => `${headingLabel(numbering)} ${node.title}\n\n${texts.join('\n\n')}`,
+    );
     if (background.length > 0) out.push(comment(`Also consider:\n\n${background.join('\n\n')}`));
   }
 

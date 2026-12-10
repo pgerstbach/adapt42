@@ -1,5 +1,4 @@
 import { stringify } from 'yaml';
-import type { TemplateNode } from '../../core/model.js';
 import {
   PLACEHOLDER_LINE,
   type ArtifactPlan,
@@ -7,13 +6,7 @@ import {
   type Placeholder,
 } from '../../mapping/openspec.js';
 import { hasHelp, type SectionRef, type Style } from '../../mapping/shared.js';
-import {
-  guidanceText,
-  headingLabel,
-  lookupSection,
-  renderSections,
-  type Docs,
-} from '../../render/sections.js';
+import { backgroundGuidance, headingLabel, renderSections, type Docs } from '../../render/sections.js';
 
 export type { Docs };
 
@@ -33,22 +26,11 @@ export function renderTemplate(plan: ArtifactPlan, docs: Docs, style: Style): st
   return `${blocks.join('\n\n')}\n`;
 }
 
-function instructionFor(node: TemplateNode, numbering: string, labels: string[], out: string[]): void {
-  const guidance = guidanceText(node, labels);
-  if (guidance.length > 0) {
-    out.push(`${'#'.repeat(node.level)} ${headingLabel(numbering)} ${node.title}`);
-    out.push(...guidance);
-  }
-  node.children.forEach((child, index) => instructionFor(child, `${numbering}.${index + 1}`, labels, out));
-}
-
 function guidanceFor(refs: SectionRef[], docs: Docs, labels: string[]): string[] {
-  const out: string[] = [];
-  for (const ref of refs) {
-    const section = lookupSection(docs, ref);
-    instructionFor(section, String(section.number), labels, out);
-  }
-  return out;
+  return backgroundGuidance(refs, docs, labels).flatMap(({ numbering, node, texts }) => [
+    `${'#'.repeat(node.level)} ${headingLabel(numbering)} ${node.title}`,
+    ...texts,
+  ]);
 }
 
 export function renderInstruction(plan: ArtifactPlan, docs: Docs, labels: string[], style: Style): string {

@@ -64,7 +64,9 @@ Metric 3:
 <!--
 Content: A (prioritized) list of your stakeholders, along with indications of where these stakeholders can help (or hinder) the analysis work.
 
-Notations/Tools: - Tables or lists (simple form)
+Notations/Tools:
+
+- Tables or lists (simple form)
 - Possibly stakeholder map (more complex form)
 
 Below we have included a simple stakeholder list as an example.

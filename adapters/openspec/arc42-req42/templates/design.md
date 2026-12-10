@@ -1,6 +1,6 @@
 ## 3. Context and Scope
 
-<!-- Context and scope - as the name suggests - delimits your system (i.e. your scope) from all its communication partners -->
+<!-- Context and scope - as the name suggests - delimits your system (i.e. your scope) from all its communication partners (neighboring systems and users, i.e. the context of your system). -->
 
 ### 3.1 Business Context
 
@@ -46,7 +46,7 @@
 
 #### 5.1.1 <Name black box 1>
 
-<!-- Here you describe <black box 1> -->
+<!-- Here you describe <black box 1> according the the following black box template: Purpose/Responsibility; Interface(s), when they are not extracted as separate paragraphs. This interfaces may include qualities and perfo... -->
 
 *<Purpose/Responsibility>*
 
@@ -114,7 +114,7 @@
 
 ## 6. Runtime View
 
-<!-- The runtime view describes concrete behavior and interactions of the system’s building blocks in form of scenarios from the following areas: -->
+<!-- The runtime view describes concrete behavior and interactions of the system’s building blocks in form of scenarios from the following areas: important use cases or features: how do building blocks execute them?; inter... -->
 
 ### 6.1 <Runtime Scenario 1>
 
@@ -130,11 +130,11 @@ building block instances depicted in this diagram.>_
 
 ## 7. Deployment View
 
-<!-- The deployment view describes: -->
+<!-- The deployment view describes: technical infrastructure used to execute your system, with infrastructure elements like geographical locations, environments, computers, processors, channels and net topologies as well a... -->
 
 ### 7.1 Infrastructure Level 1
 
-<!-- Describe (usually in a combination of diagrams, tables, and text): -->
+<!-- Describe (usually in a combination of diagrams, tables, and text): distribution of a system to multiple locations, environments, computers, processors, .., as well as physical connections between them; important justi... -->
 
 ***<Overview Diagram>***
 

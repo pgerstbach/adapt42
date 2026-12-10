@@ -22,7 +22,6 @@ const write = (yaml: string): string => {
 
 const VALID = `
 bundle: demo
-instructionLabels: [Contents]
 sections:
   - heading: Architecture Impact (arc42)
     enabled: true
@@ -105,12 +104,15 @@ describe('loadGsdMapping', () => {
     );
   });
 
+  it('rejects a quoted boolean, which would switch the section on', () => {
+    expect(() => loadGsdMapping(write(VALID.replace('enabled: true', 'enabled: "false"')))).toThrow(/expected true or false/);
+  });
+
   it('rejects a section with nothing to render', () => {
     expect(() =>
       loadGsdMapping(
         write(`
 bundle: demo
-instructionLabels: [Contents]
 sections:
   - heading: Empty
     note: n
@@ -157,7 +159,7 @@ describe('renderSections', () => {
 
   it('turns a checklist into the fallback GSD renders', () => {
     const emitted = JSON.parse(
-      renderSections({ bundle: 'demo', instructionLabels: [], sections: [prSection()] }, model),
+      renderSections({ bundle: 'demo', sections: [prSection()] }, model),
     ) as { fallback: string }[];
 
     expect(emitted[0]?.fallback).toBe('- §5 Building Block View: —');
@@ -166,7 +168,7 @@ describe('renderSections', () => {
   it('leaves out fields the section does not set', () => {
     const emitted = JSON.parse(
       renderSections(
-        { bundle: 'demo', instructionLabels: [], sections: [prSection({ checklist: [], fallback: '- none' })] },
+        { bundle: 'demo', sections: [prSection({ checklist: [], fallback: '- none' })] },
         model,
       ),
     ) as Record<string, unknown>[];
@@ -177,7 +179,7 @@ describe('renderSections', () => {
 });
 
 describe('validateSections', () => {
-  const one = { bundle: 'demo', instructionLabels: [], sections: [prSection()] };
+  const one = { bundle: 'demo', sections: [prSection()] };
 
   it('accepts what the renderer produces', () => {
     const emitted = JSON.parse(renderSections(one, docs([section(5, 'Building Block View')])));

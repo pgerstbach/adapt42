@@ -64,6 +64,7 @@ cp -r adapters/bmad/arc42-req42/_bmad/. <your-project>/_bmad/
 **Kiro**
 
 ```bash
+mkdir -p <your-project>/.kiro/steering
 cp adapters/kiro/arc42-req42/dev.kiro/steering/*.md <your-project>/.kiro/steering/
 ```
 
@@ -90,7 +91,7 @@ distinction:
 | `arc42-req42-plain` | structure only | the team knows arc42, or the context window is tight — for example with a local model |
 
 Both produce the same document structure; only one explains it. For OpenSpec the plain style cuts
-`schema.yaml` from 16.6 kB to 2.1 kB, which matters because the guidance is injected into the prompt
+`schema.yaml` from 21.8 kB to 2.6 kB, which matters because the guidance is injected into the prompt
 on every artifact run.
 
 The GSD adapter has no styles. Everywhere else the guidance is read by an agent; there it lands in a
@@ -167,8 +168,8 @@ somewhere else:
 
 ### Manual end-to-end tests
 
-Every adapter is verified against its tool: the tool loads it, validates it and resolves it as
-intended. Whether the documents an agent writes actually follow arc42 and req42 is only being
+The tool check in the table above shows that a tool accepts an adapter, as far as such a check
+exists. Whether the documents an agent writes actually follow arc42 and req42 is only being
 observed for OpenSpec so far. These tests answer that.
 
 - [ ] **OpenSpec** *(in progress)* — install the schema, create a change and let the agent write

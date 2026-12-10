@@ -16,7 +16,11 @@ const BLOCK_ATTR = /^\[[^\]]*]$/;
 const SIDEBAR = /^\*{4,}\s*$/;
 const IFDEF = /^ifdef::([A-Za-z0-9_-]+)\[]$/;
 const ENDIF = /^endif::[A-Za-z0-9_-]*\[]$/;
-const IFNDEF = /^ifndef::/;
+/** `ifndef::name[content]`: self-contained, so it can be skipped as one line. */
+const SINGLE_LINE_IFNDEF = /^ifndef::[^[]*\[.+]$/;
+/** Any conditional that is left once the two supported forms are handled. */
+const OTHER_CONDITIONAL = /^(ifdef|ifndef|ifeval)::/;
+const BLOCK_COMMENT = /^\/{4,}$/;
 const ATTRIBUTE_ENTRY = /^:[A-Za-z0-9_-]+:/;
 const COMMENT = /^\/\//;
 const BLOCK_LABEL = /^\.([A-Za-z][A-Za-z0-9 /()&,'-]*)$/;
@@ -48,6 +52,7 @@ export function parseSection(source: string, opts: ParseOptions): TemplateSectio
   let root: TemplateSection | null = null;
   let stack: TemplateNode[] = [];
   let inHelp = false;
+  let inConditional = false;
   let pendingAnchor: string | null = null;
   let pendingBlockAttribute: string | null = null;
   let tableLines: string[] | null = null;
@@ -81,7 +86,14 @@ export function parseSection(source: string, opts: ParseOptions): TemplateSectio
   for (const raw of source.split(/\r?\n/)) {
     const line = raw.trimEnd();
 
+    // Constructs upstream does not use today. Guessing at them would put text in
+    // the wrong place or lose it without a trace, so an update has to fail here.
+    if (BLOCK_COMMENT.test(line)) throw new ParseError(opts.sourceFile, 'block comments (////) are not supported');
+
     if (tableLines) {
+      if (line.trim() && !line.trimStart().startsWith('|') && !COMMENT.test(line)) {
+        throw new ParseError(opts.sourceFile, `unsupported table line "${line.trim()}" — every line must start with "|"`);
+      }
       if (TABLE_DELIM.test(line)) {
         const table = renderTable(
           tableLines,
@@ -103,10 +115,12 @@ export function parseSection(source: string, opts: ParseOptions): TemplateSectio
       continue;
     }
 
-    if (COMMENT.test(line) || ATTRIBUTE_ENTRY.test(line) || IFNDEF.test(line)) continue;
+    if (COMMENT.test(line) || ATTRIBUTE_ENTRY.test(line) || SINGLE_LINE_IFNDEF.test(line)) continue;
 
     const ifdef = IFDEF.exec(line);
     if (ifdef) {
+      if (inConditional) throw new ParseError(opts.sourceFile, `nested conditional "${line}" is not supported`);
+      inConditional = true;
       flush();
       if (ifdef[1] === opts.helpAttribute) {
         inHelp = true;
@@ -115,8 +129,13 @@ export function parseSection(source: string, opts: ParseOptions): TemplateSectio
       continue;
     }
 
+    if (OTHER_CONDITIONAL.test(line)) {
+      throw new ParseError(opts.sourceFile, `unsupported conditional "${line}"`);
+    }
+
     if (ENDIF.test(line)) {
       flush();
+      inConditional = false;
       inHelp = false;
       label = null;
       continue;

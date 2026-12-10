@@ -6,7 +6,7 @@ import type { TemplateDoc, TemplateNode, TemplateSection } from '../src/core/mod
 import type { Style } from '../src/mapping/shared.js';
 import { isValidPluginName, loadKiroMapping, type SteeringPlan } from '../src/mapping/kiro.js';
 import { PLUGIN_SCHEMA, renderPlugin, renderSteering, steeringPathFor } from '../src/adapters/kiro/render.js';
-import { PLUGIN_FIELDS, steeringLoads, validateKiro } from '../src/adapters/kiro/validate.js';
+import { PLUGIN_FIELDS, validateKiro } from '../src/adapters/kiro/validate.js';
 import type { Docs } from '../src/render/sections.js';
 
 const mapping = loadKiroMapping(join(import.meta.dirname, '..', 'mappings', 'kiro.yaml'));
@@ -212,14 +212,6 @@ describe('validateKiro', () => {
   it('reports a missing steering file', () => {
     const problems = validateKiro({ ...mapping, steering: [plan()] }, WITH_HELP, good(), () => false);
     expect(problems.some((problem) => problem.includes('missing'))).toBe(true);
-  });
-});
-
-describe('steeringLoads', () => {
-  it('flags a fileMatch plan with no pattern', () => {
-    expect(steeringLoads(plan())).toBe(true);
-    expect(steeringLoads(plan({ fileMatchPattern: undefined }))).toBe(false);
-    expect(steeringLoads(plan({ inclusion: 'always', fileMatchPattern: undefined }))).toBe(true);
   });
 });
 

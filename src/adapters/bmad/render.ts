@@ -1,6 +1,12 @@
 import type { BmadMapping, BmadTarget } from '../../mapping/bmad.js';
 import { hasHelp, type Style } from '../../mapping/shared.js';
-import { guidanceText, lookupSection, renderSections, type Docs } from '../../render/sections.js';
+import {
+  backgroundGuidance,
+  comment,
+  headingLabel,
+  renderSections,
+  type Docs,
+} from '../../render/sections.js';
 
 /** Layout inside the adapter folder, mirroring where the files have to land. */
 export function tomlPathFor(target: BmadTarget): string {
@@ -25,14 +31,10 @@ export function renderTemplate(target: BmadTarget, docs: Docs, style: Style, lab
   const parts = [target.preamble.trimEnd()];
 
   if (includeHelp && target.guidanceOnly.length > 0) {
-    const background = target.guidanceOnly.flatMap((ref) => {
-      const section = lookupSection(docs, ref);
-      const texts = guidanceText(section, labels);
-      return texts.length > 0 ? [`${section.number}. ${section.title}\n\n${texts.join('\n\n')}`] : [];
-    });
-    if (background.length > 0) {
-      parts.push(`<!--\nAlso consider:\n\n${background.join('\n\n').replace(/--+/g, '–')}\n-->`);
-    }
+    const background = backgroundGuidance(target.guidanceOnly, docs, labels).map(
+      ({ numbering, node, texts }) => `${headingLabel(numbering)} ${node.title}\n\n${texts.join('\n\n')}`,
+    );
+    if (background.length > 0) parts.push(comment(`Also consider:\n\n${background.join('\n\n')}`));
   }
 
   parts.push(

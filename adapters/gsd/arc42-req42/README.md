@@ -50,6 +50,6 @@ Custom sections append after GSD's required `Summary`, `Changes`, `Requirements 
 ## Attribution
 
 - arc42 by Gernot Starke and Peter Hruschka, https://arc42.org — CC-BY-SA-4.0, upstream `8dff0d9b1f`
-- req42 by Peter Hruschka and Michael Meuten, https://req42.de — CC-BY-SA-4.0, upstream `71e2ec8c33`
+- req42 by Peter Hruschka and Markus Meuten, https://req42.de — CC-BY-SA-4.0, upstream `71e2ec8c33`
 
 Derived from arc42 and req42 and therefore distributed under CC BY-SA 4.0.

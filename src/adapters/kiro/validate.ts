@@ -1,4 +1,4 @@
-import { isValidPluginName, type KiroMapping, type SteeringPlan } from '../../mapping/kiro.js';
+import { isValidPluginName, type KiroMapping } from '../../mapping/kiro.js';
 import type { Style } from '../../mapping/shared.js';
 import { PLUGIN_SCHEMA, steeringPathFor } from './render.js';
 
@@ -41,9 +41,4 @@ export function validateKiro(
   }
 
   return problems;
-}
-
-/** A steering file that declares fileMatch without a pattern is never loaded. */
-export function steeringLoads(plan: SteeringPlan): boolean {
-  return plan.inclusion !== 'fileMatch' || Boolean(plan.fileMatchPattern);
 }

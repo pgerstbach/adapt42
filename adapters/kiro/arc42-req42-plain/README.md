@@ -28,6 +28,7 @@ As a Power (the folder is an Agent Plugins 1.0.0 package):
 Or copy the steering files straight in, which needs no plugin support:
 
 ```bash
+mkdir -p <your-project>/.kiro/steering
 cp arc42-req42-plain/dev.kiro/steering/*.md <your-project>/.kiro/steering/
 ```
 
@@ -49,7 +50,7 @@ compete, so the criteria stay in EARS inside the req42 sections.
 ## Attribution
 
 - arc42 by Gernot Starke and Peter Hruschka, https://arc42.org — CC-BY-SA-4.0, upstream `8dff0d9b1f`
-- req42 by Peter Hruschka and Michael Meuten, https://req42.de — CC-BY-SA-4.0, upstream `71e2ec8c33`
+- req42 by Peter Hruschka and Markus Meuten, https://req42.de — CC-BY-SA-4.0, upstream `71e2ec8c33`
 
 These documents are derived from arc42 and req42 and are therefore distributed under CC BY-SA 4.0.
 Changes were made: the AsciiDoc sources were converted to Markdown and regrouped into steering files.

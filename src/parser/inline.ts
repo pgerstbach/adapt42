@@ -27,16 +27,20 @@ function convertLine(line: string): string {
   let out = line;
   out = out.replace(/^(\s*)([A-Za-z][^:]*)::\s*$/, (_m, indent: string, term: string) => `${indent}**${term.trim()}**`);
   out = out.replace(
-    /^(\s*)(\*{1,5})\s+/,
-    (_m, indent: string, marker: string) => `${indent}${'  '.repeat(marker.length - 1)}- `,
+    /^\s*(\*{1,5})\s+/,
+    (_m, marker: string) => `${'  '.repeat(marker.length - 1)}- `,
   );
   out = out.replace(
-    /^(\s*)(\.{1,5})\s+/,
-    (_m, indent: string, marker: string) => `${indent}${'  '.repeat(marker.length - 1)}1. `,
+    /^\s*(\.{1,5})\s+/,
+    // A child of "1. " needs three spaces; with two, Markdown reads it as a sibling.
+    (_m, marker: string) => `${'   '.repeat(marker.length - 1)}1. `,
   );
   return convertInline(out);
 }
 
 export function toMarkdown(lines: string[]): string {
-  return lines.map(convertLine).join('\n').trim();
+  const out = lines.map(convertLine).join('\n').trimEnd().replace(/^\n+/, '');
+  // A block can open with a nested item, after a blank line below its parent.
+  // Trimming its indentation would move it up a level and nest its siblings under it.
+  return /^ {2,}(?:-|1\.) /.test(out) ? out : out.trimStart();
 }

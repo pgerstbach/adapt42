@@ -33,6 +33,16 @@ describe('toMarkdown', () => {
   it('converts bullet and numbered lists, including nesting', () => {
     expect(toMarkdown(['* one', '** nested', '. first'])).toBe('- one\n  - nested\n1. first');
   });
+
+  it('indents nested ordered items far enough to nest under "1. "', () => {
+    expect(toMarkdown(['. parent', '.. child', '... grandchild'])).toBe('1. parent\n   1. child\n      1. grandchild');
+    expect(toMarkdown(['.. child', '.. sibling'])).toBe('   1. child\n   1. sibling');
+  });
+
+  it('takes the nesting level from the marker, not from the source indentation', () => {
+    expect(toMarkdown([' * one', ' * two'])).toBe('- one\n- two');
+    expect(toMarkdown(['   ** one', '   ** two'])).toBe('  - one\n  - two');
+  });
 });
 
 describe('parseSection', () => {
@@ -147,6 +157,22 @@ describe('parseSection', () => {
     );
 
     expect(section.body).toEqual(['Real content.']);
+  });
+
+  it.each([
+    ['a nested conditional', ['ifdef::arc42help[]', 'ifdef::other[]', 'endif::[]', 'endif::arc42help[]'], /nested conditional/],
+    ['a block ifndef', ['ifndef::other[]', 'text', 'endif::[]'], /unsupported conditional/],
+    ['ifeval', ['ifeval::[1 > 0]', 'text', 'endif::[]'], /unsupported conditional/],
+    [
+      'a compound ifdef',
+      ['ifdef::arc42help[]', 'ifdef::arc42help,other[]', 'endif::[]', 'endif::arc42help[]'],
+      /unsupported conditional/,
+    ],
+    ['a single-line ifdef', ['ifdef::other[some text]'], /unsupported conditional/],
+    ['a block comment', ['////', 'hidden', '////'], /block comments/],
+    ['a table cell spanning lines', ['|===', '|a |first', 'continued', '|==='], /unsupported table line/],
+  ])('rejects %s rather than misreading it', (_name, lines, message) => {
+    expect(() => parse(['== Section', ...lines].join('\n'))).toThrow(message);
   });
 
   it('throws on an unclosed help conditional', () => {

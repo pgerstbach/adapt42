@@ -1,6 +1,5 @@
 import {
   MappingError,
-  parseInstructionLabels,
   readYaml,
   refList,
   requireString,
@@ -26,7 +25,6 @@ export type PrSection = {
 
 export type GsdMapping = {
   bundle: string;
-  instructionLabels: string[];
   sections: PrSection[];
 };
 
@@ -39,7 +37,6 @@ export function loadGsdMapping(file: string): GsdMapping {
   const problems: string[] = [];
 
   const bundle = requireString(raw.bundle, 'bundle', problems);
-  const instructionLabels = parseInstructionLabels(raw.instructionLabels, problems);
 
   const rawSections = Array.isArray(raw.sections) ? raw.sections : [];
   if (rawSections.length === 0) problems.push('sections: required, must list at least one PR section');
@@ -75,6 +72,11 @@ export function loadGsdMapping(file: string): GsdMapping {
       problems.push(`${where}: set either a literal fallback or a checklist, not both`);
     }
 
+    // A quoted "false" is a string, and anything but `false` would switch the section on.
+    if (item.enabled !== undefined && typeof item.enabled !== 'boolean') {
+      problems.push(`${where}.enabled: expected true or false, got ${JSON.stringify(item.enabled)}`);
+    }
+
     return {
       heading: requireString(item.heading, `${where}.heading`, problems),
       enabled: item.enabled !== false,
@@ -90,5 +92,5 @@ export function loadGsdMapping(file: string): GsdMapping {
   if (new Set(headings).size !== headings.length) problems.push('sections: every section needs its own heading');
 
   if (problems.length) throw new MappingError(file, problems);
-  return { bundle, instructionLabels, sections };
+  return { bundle, sections };
 }

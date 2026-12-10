@@ -72,6 +72,18 @@ describe('loadOpenSpecMapping', () => {
     expect(mapping.artifacts[0]?.guidanceOnly).toEqual([{ family: 'arc42', number: 2 }]);
   });
 
+  it('rejects two artifacts with the same id', () => {
+    const twice = `${VALID}  - id: design
+    generates: other.md
+    description: d
+    instruction: fixtures/design.md
+    structure: [arc42:3]
+    guidanceOnly: [arc42:2]
+`;
+
+    expect(() => loadOpenSpecMapping(write(twice))).toThrow(/every artifact needs its own id/);
+  });
+
   it('distinguishes styles by their enabled features', () => {
     const mapping = loadOpenSpecMapping(write(VALID));
 

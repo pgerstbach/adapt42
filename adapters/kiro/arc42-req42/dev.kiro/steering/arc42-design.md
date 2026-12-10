@@ -9,11 +9,20 @@ Keep what design.md is for — the technical architecture of this feature — bu
 
 Also relevant:
 
-- *2. Architecture Constraints* — Any requirement that constraints software architects in their freedom of design and implementation decisions or decision about the development process. These constraints sometimes go beyond individual systems and are valid for whole organizations and companies. Simple tables of constraints with explanations.
-If needed you can subdivide them into
-technical constraints, organizational and political constraints and
-conventions (e.g. programming or versioning guidelines, documentation or naming conventions)
-- *11. Risks and Technical Debts* — A list of identified technical risks or technical debts, ordered by priority List of risks and/or technical debts, probably including suggested measures to minimize, mitigate or avoid risks or reduce technical debts.
+- *2. Architecture Constraints*
+
+  Any requirement that constraints software architects in their freedom of design and implementation decisions or decision about the development process. These constraints sometimes go beyond individual systems and are valid for whole organizations and companies.
+
+  Simple tables of constraints with explanations.
+  If needed you can subdivide them into
+  technical constraints, organizational and political constraints and
+  conventions (e.g. programming or versioning guidelines, documentation or naming conventions)
+
+- *11. Risks and Technical Debts*
+
+  A list of identified technical risks or technical debts, ordered by priority
+
+  List of risks and/or technical debts, probably including suggested measures to minimize, mitigate or avoid risks or reduce technical debts.
 
 ## 3. Context and Scope
 
@@ -94,11 +103,11 @@ Thus it contains the white box description of selected building blocks of level 
 Here you describe the decomposition of the overall system using the following white box template. It contains
 
 - an overview diagram
- - a motivation for the decomposition
- - black box descriptions of the contained building blocks. For these we offer you alternatives:
+- a motivation for the decomposition
+- black box descriptions of the contained building blocks. For these we offer you alternatives:
 
-- use *one* table for a short and pragmatic overview of all contained building blocks and their interfaces
-     - use a list of black box descriptions of the building blocks according to the black box template (see below).
+  - use *one* table for a short and pragmatic overview of all contained building blocks and their interfaces
+  - use a list of black box descriptions of the building blocks according to the black box template (see below).
    Depending on your choice of tool this list could be sub-chapters (in text files), sub-pages (in a Wiki) or nested elements (in a modeling tool).
 
 - (optional:) important interfaces, that are not explained in the black box templates of a building block, but are very important for understanding the white box.

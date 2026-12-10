@@ -1,6 +1,6 @@
 import type { KiroMapping, SteeringPlan } from '../../mapping/kiro.js';
 import { hasHelp, type Style } from '../../mapping/shared.js';
-import { guidanceText, lookupSection, renderSections, type Docs } from '../../render/sections.js';
+import { backgroundGuidance, headingLabel, renderSections, type Docs } from '../../render/sections.js';
 
 export const PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
 
@@ -24,12 +24,12 @@ export function renderSteering(plan: SteeringPlan, docs: Docs, style: Style, lab
   const parts = [frontmatter.join('\n'), `# ${plan.title}`, plan.intro];
 
   if (includeHelp && plan.guidanceOnly.length > 0) {
-    const background = plan.guidanceOnly.flatMap((ref) => {
-      const section = lookupSection(docs, ref);
-      const texts = guidanceText(section, labels);
-      return texts.length > 0 ? [`*${section.number}. ${section.title}* — ${texts.join(' ')}`] : [];
-    });
-    if (background.length > 0) parts.push(`Also relevant:\n\n${background.map((line) => `- ${line}`).join('\n')}`);
+    // Each section is one list item; indenting keeps its paragraphs and lists inside it.
+    const background = backgroundGuidance(plan.guidanceOnly, docs, labels).map(
+      ({ numbering, node, texts }) =>
+        `- *${headingLabel(numbering)} ${node.title}*\n\n${texts.join('\n\n').replace(/^(?=.)/gm, '  ')}`,
+    );
+    if (background.length > 0) parts.push(`Also relevant:\n\n${background.join('\n\n')}`);
   }
 
   parts.push(
@@ -101,6 +101,7 @@ export function renderReadme(mapping: KiroMapping, style: Style, docs: Docs): st
     'Or copy the steering files straight in, which needs no plugin support:',
     '',
     '```bash',
+    'mkdir -p <your-project>/.kiro/steering',
     `cp ${style.id}/dev.kiro/steering/*.md <your-project>/.kiro/steering/`,
     '```',
     '',

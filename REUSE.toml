@@ -11,6 +11,7 @@ path = [
   "tools/**",
   "test/**",
   "mappings/**",
+  ".github/**",
   "README.md",
   "CLAUDE.md",
   "package.json",
@@ -37,7 +38,7 @@ SPDX-License-Identifier = "CC-BY-SA-4.0"
 [[annotations]]
 path = "vendor/req42/**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "Peter Hruschka and Michael Meuten, https://req42.de"
+SPDX-FileCopyrightText = "Peter Hruschka and Markus Meuten, https://req42.de"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # Generated from the vendored sources. ShareAlike carries over to derivatives,
@@ -47,7 +48,7 @@ path = ["core/**", "adapters/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [
   "Gernot Starke and Peter Hruschka, https://arc42.org",
-  "Peter Hruschka and Michael Meuten, https://req42.de",
+  "Peter Hruschka and Markus Meuten, https://req42.de",
   "2026 Peter Gerstbach and contributors",
 ]
 SPDX-License-Identifier = "CC-BY-SA-4.0"

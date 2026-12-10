@@ -136,6 +136,9 @@ export function loadOpenSpecMapping(file: string): OpenSpecMapping {
     };
   });
 
+  const artifactIds = artifacts.map((artifact) => artifact.id).filter(Boolean);
+  if (new Set(artifactIds).size !== artifactIds.length) problems.push('artifacts: every artifact needs its own id');
+
   const apply = parseApply(raw.apply, baseDir, artifacts, problems);
 
   if (problems.length) throw new MappingError(file, problems);
