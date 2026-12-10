@@ -8,7 +8,7 @@ GSD's planning templates sit in the runtime's global install directory —
 `~/.claude/gsd-core/templates/` for Claude Code, rewritten per runtime by GSD's installer — and are
 referenced literally by its workflows. There is no
 resolution stack, config key or plugin surface that reaches them, so **this adapter does not change
-the structure of GSD's documents** — Kiro also uses guidance rather than templates.
+the structure of GSD's documents**.
 
 What it does is add arc42 / req42 sections to the pull-request body, through
 `ship.pr_body_sections` — the surface GSD's own documentation describes as the way to add sections
@@ -18,10 +18,11 @@ GSD's own shape.
 
 ## Install
 
-The sections are project-scoped, in `.planning/config.json`:
+The sections are project-scoped, in `.planning/config.json`. Run this from your project, replacing
+`/path/to/adapt42` with the path to your clone of adapt42:
 
 ```bash
-gsd-tools query config-set ship.pr_body_sections "$(cat arc42-req42/pr-body-sections.json)"
+gsd-tools query config-set ship.pr_body_sections "$(cat /path/to/adapt42/adapters/gsd/arc42-req42/pr-body-sections.json)"
 ```
 
 Or paste the array into `.planning/config.json` under `ship.pr_body_sections` by hand.

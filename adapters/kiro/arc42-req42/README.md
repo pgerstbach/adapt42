@@ -19,11 +19,8 @@ to produce. That is guidance, not a guarantee.
 
 ## Install
 
-As a Power (the folder is an Agent Plugins 1.0.0 package):
-
-```bash
-# in Kiro: install a Power from a local folder or a GitHub URL
-```
+As a Power: this folder is an Agent Plugins 1.0.0 package. In Kiro, install a Power from a local
+folder or a GitHub URL.
 
 Or copy the steering files straight in, which needs no plugin support:
 

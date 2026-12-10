@@ -210,6 +210,12 @@ pre-built ZIPs and PDF fonts, while its sources are 0.4 MB. `sync` verifies the 
 `build:core` fails loudly if a template family stops parsing into 12 sections with guidance — so an
 upstream change surfaces as a build error rather than as silently empty templates.
 
+## Contributing
+
+Issues and pull requests are welcome, especially reports from trying an adapter on a real project.
+`core/` and `adapters/` are generated, so change `src/` or `mappings/` instead, rebuild as described
+under [Development](#development), and include the regenerated files in the same pull request.
+
 ## Licence and attribution
 
 adapt42 is dual-licensed, because the two halves of this repository have different origins:
@@ -237,3 +243,6 @@ uvx --from "reuse[charset-normalizer]" reuse lint
 arc42 is the work of Gernot Starke and Peter Hruschka. req42 is the work of Peter Hruschka and
 Markus Meuten. Changes were made: the AsciiDoc sources were converted to Markdown and regrouped into
 each tool's artifacts.
+
+adapt42 is an independent project. It is not affiliated with or endorsed by the authors of arc42 or
+req42.
