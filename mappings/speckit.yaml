@@ -1,0 +1,63 @@
+# Which arc42 / req42 sections are composed into which Spec Kit template.
+#
+# Unlike OpenSpec, Spec Kit does not parse the artifacts it produces — its
+# scripts only check that files exist. The structure is carried by the
+# `speckit.*` command prompts instead. This preset therefore does not replace
+# anything: every target uses `append`, so the core template stays coherent
+# with the commands and arc42 / req42 sections are added after it.
+#
+# Spec Kit also has no separate instruction channel, so in the with-help style
+# the guidance is written inline into the template as HTML comments.
+#
+# Section references are "<family>:<number>", 1 to 12, in upstream numbering.
+
+preset:
+  version: "0.1.0"
+  author: adapt42
+  repository: https://github.com/pgerstbach/adapt42
+  speckitVersion: ">=0.6.0"
+
+styles:
+  - name: with-help
+    preset: arc42-req42
+    features: [help]
+    description: arc42 architecture and req42 requirements sections, with the upstream guidance inline
+
+  - name: plain
+    preset: arc42-req42-plain
+    features: []
+    description: arc42 architecture and req42 requirements sections, structure only
+
+instructionLabels:
+  - Contents
+  - Content
+  - Form
+  - Structure
+  - Examples
+  - Notations/Tools
+
+targets:
+  - template: spec-template
+    strategy: append
+    heading: req42 Requirements
+    description: Adds req42 business goals, stakeholders, scope and quality requirements
+    structure: [req42:1, req42:2, req42:3, req42:6]
+    guidanceOnly: [arc42:10]
+
+  - template: plan-template
+    strategy: append
+    heading: arc42 Architecture
+    description: Adds the arc42 sections a change actually touches
+    structure: [arc42:3, arc42:4, arc42:5, arc42:6, arc42:7, arc42:8, arc42:9]
+    guidanceOnly: [arc42:11]
+
+  # The constitution is durable and project-level, which is exactly the nature
+  # of both constraint sections — they do not belong in a per-feature spec.
+  - template: constitution-template
+    strategy: append
+    heading: arc42 / req42 Constraints
+    description: Adds arc42 architecture constraints and req42 project constraints
+    structure: [arc42:2, req42:7]
+
+# tasks-template and checklist-template are deliberately left alone:
+# arc42 and req42 say nothing about task breakdown.

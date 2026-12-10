@@ -1,0 +1,26 @@
+{
+  "arc42": {
+    "repo": "https://github.com/arc42/arc42-template.git",
+    "ref": "8dff0d9b1f9640684df8c3bbcdc2ee45f989ca0f",
+    "refDate": "2026-07-07",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "arc42 by Gernot Starke and Peter Hruschka, https://arc42.org",
+    "helpAttribute": "arc42help",
+    "sectionPath": "{lang}/adoc",
+    "licensePath": "LICENSE.txt",
+    "languages": ["EN"],
+    "sparse": ["/*/adoc/", "/LICENSE.txt"]
+  },
+  "req42": {
+    "repo": "https://github.com/Hruschka/req42-framework.git",
+    "ref": "71e2ec8c3344207ae3f748cd58c58ceff4a66182",
+    "refDate": "2026-09-11",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "req42 by Peter Hruschka and Michael Meuten, https://req42.de",
+    "helpAttribute": "req42help",
+    "sectionPath": "{lang}/asciidoc/src",
+    "licensePath": "LICENSE.txt",
+    "languages": ["EN"],
+    "sparse": ["/*/asciidoc/src/", "/LICENSE.txt"]
+  }
+}

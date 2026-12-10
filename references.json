@@ -1,0 +1,54 @@
+{
+  "openspec": {
+    "repo": "https://github.com/Fission-AI/OpenSpec.git",
+    "ref": "9d4e5974e5c0d9a09b9c6c1e1eb0975e80ec4461",
+    "purpose": "Schema format and the built-in spec-driven schema the OpenSpec adapter is modelled on. Verification runs the published CLI via npx, not this checkout.",
+    "sparse": ["/schemas/", "/skills/", "/src/core/templates/", "/docs/", "/docs-lab/", "/README.md", "/LICENSE"]
+  },
+  "speckit": {
+    "repo": "https://github.com/github/spec-kit.git",
+    "ref": "d848fb4e18f44640ad6b42e60a280551ee90cdce",
+    "purpose": "Preset format, core templates and resolution scripts. Includes the Python package, so the adapter can be verified with `uvx --from .upstream/speckit specify`.",
+    "sparse": [
+      "/src/",
+      "/templates/",
+      "/scripts/",
+      "/presets/",
+      "/extensions/",
+      "/workflows/speckit/",
+      "/bundles/catalog.community.json",
+      "/docs/",
+      "/pyproject.toml",
+      "/README.md",
+      "/LICENSE"
+    ]
+  },
+  "bmad": {
+    "repo": "https://github.com/bmad-code-org/BMAD-METHOD.git",
+    "ref": "94b6727b00c8316557828c8a8ff2a48ff60d60cc",
+    "purpose": "Skill customize.toml surfaces, their templates, and resolve_customization.py, which verifies the BMAD adapter's overrides.",
+    "sparse": ["/skills/", "/docs/customize/", "/docs/reference/", "/README.md", "/LICENSE"]
+  },
+  "gsd": {
+    "repo": "https://github.com/open-gsd/gsd-core.git",
+    "ref": "8fa2c3dbcf8a1378118e3999805a6fe5c3dff57a",
+    "purpose": "Workflows and templates, to confirm there is still no template override, and the ship.pr_body_sections configuration the GSD adapter targets. The repository is 54 MB, mostly tests, which are left out.",
+    "sparse": [
+      "/gsd-core/",
+      "/commands/",
+      "/capabilities/",
+      "/.out-of-scope/",
+      "/docs/*.md",
+      "/docs/features/",
+      "/docs/how-to/",
+      "/README.md",
+      "/LICENSE"
+    ]
+  },
+  "agent-plugins": {
+    "repo": "https://github.com/agentplugins/agent-plugins-spec.git",
+    "ref": "ff8ab5e392cc87bd88d87c060815a87490e51003",
+    "purpose": "The Agent Plugins specification and plugin.schema.json, which the Kiro adapter's plugin.json has to satisfy. Kiro itself is closed source.",
+    "sparse": ["/*"]
+  }
+}

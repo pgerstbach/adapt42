@@ -1,0 +1,59 @@
+# Which arc42 / req42 sections replace which BMAD skill template.
+#
+# BMAD customises a skill through a sparse TOML override in `_bmad/custom/`.
+# A scalar like `spine_template` is replaced outright, while arrays such as
+# `persistent_facts` append to what the skill ships — so adapt42 replaces the
+# template and appends facts, and never copies a whole customize.toml.
+#
+# The two skills below differ in how strongly the template binds:
+#
+#   bmad-architecture  seeds ARCHITECTURE-SPINE.md directly from the template,
+#                      so the structure really is ours
+#   bmad-prd           treats the template as "expert prior knowledge, not a
+#                      checklist" — req42 arrives as a strong default the agent
+#                      may still adapt
+#
+# bmad-spec is deliberately untouched: its five-field kernel (Capabilities,
+# Non-goals, Success signal, CAP- ids) is referenced directly by its SKILL.md
+# and consumed by other skills through `companions`, so restructuring it would
+# break the flow rather than reshape it.
+
+styles:
+  - name: with-help
+    folder: arc42-req42
+    features: [help]
+    description: arc42 and req42 structure with the upstream guidance inline
+
+  - name: plain
+    folder: arc42-req42-plain
+    features: []
+    description: arc42 and req42 structure only
+
+instructionLabels:
+  - Contents
+  - Content
+  - Form
+  - Structure
+  - Examples
+  - Notations/Tools
+
+targets:
+  - skill: bmad-architecture
+    file: spine-template.md
+    preamble: bmad/spine-preamble.md
+    # arc42 section 9 is Architecture Decisions, so BMAD's AD blocks nest under
+    # it and the concepts its SKILL.md relies on survive the restructuring.
+    postamble: bmad/spine-postamble.md
+    structure: [arc42:3, arc42:4, arc42:5, arc42:6, arc42:7, arc42:8, arc42:9]
+    guidanceOnly: [arc42:2, arc42:11]
+    facts:
+      - The architecture spine follows arc42, keeping arc42's canonical section numbers.
+      - Keep the AD blocks under Architecture Decisions — Binds, Prevents and Rule stay as they are.
+
+  - skill: bmad-prd
+    file: prd-template.md
+    preamble: bmad/prd-preamble.md
+    structure: [req42:1, req42:2, req42:3, req42:4, req42:6, req42:7, req42:8]
+    guidanceOnly: [req42:11]
+    facts:
+      - The PRD follows req42, keeping req42's canonical section numbers.

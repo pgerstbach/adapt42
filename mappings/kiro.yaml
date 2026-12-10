@@ -1,0 +1,66 @@
+# Which arc42 / req42 sections shape which Kiro spec artifact.
+#
+# Kiro is the one target where we cannot supply a template. Its spec artifacts
+# — requirements.md, design.md, tasks.md — have a structure fixed inside the
+# product, and Kiro's own documentation is explicit that steering files inform
+# the agent but do not override or template that structure.
+#
+# So this adapter ships steering instead: documents that describe the shape the
+# agent should produce. Each one uses `inclusion: fileMatch` so it loads only
+# while the matching artifact is being written, rather than on every
+# interaction. That keeps the context cost where the guidance is useful.
+#
+# tasks.md gets nothing — arc42 and req42 say nothing about task breakdown.
+
+plugin:
+  version: "0.1.0"
+  author: adapt42
+  repository: https://github.com/pgerstbach/adapt42
+  license: CC-BY-SA-4.0
+
+styles:
+  - name: with-help
+    plugin: arc42-req42
+    features: [help]
+    description: arc42 and req42 structure for Kiro specs, with the upstream guidance
+
+  - name: plain
+    plugin: arc42-req42-plain
+    features: []
+    description: arc42 and req42 structure for Kiro specs, headings only
+
+instructionLabels:
+  - Contents
+  - Content
+  - Form
+  - Structure
+  - Examples
+  - Notations/Tools
+
+steering:
+  - file: arc42-design.md
+    title: design.md follows arc42
+    inclusion: fileMatch
+    fileMatchPattern: ".kiro/specs/**/design.md"
+    intro: >-
+      Keep what design.md is for — the technical architecture of this feature — but give it the
+      arc42 structure below, keeping arc42's canonical section numbers so a reader recognises them.
+      Use the sections this feature actually touches and leave the rest out rather than filling
+      them with placeholder text.
+    structure: [arc42:3, arc42:4, arc42:5, arc42:6, arc42:7, arc42:8, arc42:9]
+    guidanceOnly: [arc42:2, arc42:11]
+
+  - file: req42-requirements.md
+    title: requirements.md follows req42
+    inclusion: fileMatch
+    fileMatchPattern: ".kiro/specs/**/requirements.md"
+    # EARS is a sentence notation for a single acceptance criterion; req42 is a
+    # document structure. They compose — keep writing criteria in EARS inside
+    # the req42 sections.
+    intro: >-
+      Keep writing acceptance criteria in EARS notation ("WHEN ... THE SYSTEM SHALL ..."), and keep
+      the user stories. req42 supplies the structure around them, not a replacement for them: the
+      sections below say what the document covers, EARS says how a single criterion is phrased.
+      Keep req42's canonical section numbers and leave out sections this feature does not touch.
+    structure: [req42:1, req42:2, req42:3, req42:6, req42:7]
+    guidanceOnly: [req42:8]

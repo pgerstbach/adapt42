@@ -1,0 +1,53 @@
+version = 1
+SPDX-PackageName = "adapt42"
+SPDX-PackageSupplier = "Peter Gerstbach"
+SPDX-PackageDownloadLocation = "https://github.com/pgerstbach/adapt42"
+
+# adapt42's own work: the generator, its configuration and its tests.
+# MIT matches arc42's own tooling — arc42-generator is MIT too.
+[[annotations]]
+path = [
+  "src/**",
+  "tools/**",
+  "test/**",
+  "mappings/**",
+  "README.md",
+  "CLAUDE.md",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "upstream.json",
+  "references.json",
+  "vitest.config.ts",
+  ".gitignore",
+  "REUSE.toml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Peter Gerstbach and contributors"
+SPDX-License-Identifier = "MIT"
+
+# Upstream arc42, vendored unmodified by `npm run sync`.
+[[annotations]]
+path = "vendor/arc42/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Gernot Starke and Peter Hruschka, https://arc42.org"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Upstream req42, vendored unmodified by `npm run sync`.
+[[annotations]]
+path = "vendor/req42/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Peter Hruschka and Michael Meuten, https://req42.de"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Generated from the vendored sources. ShareAlike carries over to derivatives,
+# so these keep the upstream licence even though adapt42 produces the files.
+[[annotations]]
+path = ["core/**", "adapters/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "Gernot Starke and Peter Hruschka, https://arc42.org",
+  "Peter Hruschka and Michael Meuten, https://req42.de",
+  "2026 Peter Gerstbach and contributors",
+]
+SPDX-License-Identifier = "CC-BY-SA-4.0"

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arc42-req42",
+  "version": "0.1.0",
+  "description": "arc42 and req42 structure for Kiro specs, with the upstream guidance",
+  "author": {
+    "name": "adapt42",
+    "url": "https://github.com/pgerstbach/adapt42"
+  },
+  "repository": "https://github.com/pgerstbach/adapt42",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "arc42",
+    "req42",
+    "architecture",
+    "requirements",
+    "spec-driven"
+  ]
+}

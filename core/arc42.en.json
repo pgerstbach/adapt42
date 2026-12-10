@@ -1,0 +1,1153 @@
+{
+  "family": "arc42",
+  "language": "EN",
+  "upstream": {
+    "repo": "https://github.com/arc42/arc42-template.git",
+    "ref": "8dff0d9b1f9640684df8c3bbcdc2ee45f989ca0f",
+    "refDate": "2026-07-07"
+  },
+  "license": "CC-BY-SA-4.0",
+  "attribution": "arc42 by Gernot Starke and Peter Hruschka, https://arc42.org",
+  "sections": [
+    {
+      "level": 2,
+      "id": "introduction-and-goals",
+      "title": "Introduction and Goals",
+      "anchor": "section-introduction-and-goals",
+      "guidance": [
+        {
+          "label": null,
+          "markdown": [
+            "Describes the relevant requirements and the driving forces that software architects and development team must consider.\nThese include",
+            "- underlying business goals,\n- essential features,\n- essential functional requirements,\n- quality goals for the architecture and\n- relevant stakeholders and their expectations"
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [
+        {
+          "level": 3,
+          "id": "requirements-overview",
+          "title": "Requirements Overview",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": "Contents",
+              "markdown": [
+                "Short description of the functional requirements, driving forces, extract (or abstract)\nof requirements. Link to (hopefully existing) requirements documents\n(with version number and information where to find it)."
+              ],
+              "images": []
+            },
+            {
+              "label": "Motivation",
+              "markdown": [
+                "From the point of view of the end users a system is created or modified to\nimprove support of a business activity and/or improve the quality."
+              ],
+              "images": []
+            },
+            {
+              "label": "Form",
+              "markdown": [
+                "Short textual description, probably in tabular use-case format.\nIf requirements documents exist this overview should refer to these documents.",
+                "Keep these excerpts as short as possible. Balance readability of this document with potential redundancy w.r.t to requirements documents."
+              ],
+              "images": []
+            },
+            {
+              "label": "Further Information",
+              "markdown": [
+                "See [Introduction and Goals](https://docs.arc42.org/section-1/) in the arc42 documentation."
+              ],
+              "images": []
+            }
+          ],
+          "body": [],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "quality-goals",
+          "title": "Quality Goals",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": "Contents",
+              "markdown": [
+                "The top three (max five) quality goals for the architecture whose fulfillment is of highest importance to the major stakeholders.\nWe really mean quality goals for the architecture. Don't confuse them with project goals.\nThey are not necessarily identical.",
+                "Consider this overview of potential topics (based upon the ISO 25010 standard):",
+                "![Categories of Quality Requirements](01_2_iso-25010-topics-EN-2023.drawio.png)"
+              ],
+              "images": [
+                {
+                  "path": "01_2_iso-25010-topics-EN-2023.drawio.png",
+                  "alt": "Categories of Quality Requirements"
+                }
+              ]
+            },
+            {
+              "label": "Motivation",
+              "markdown": [
+                "You should know the quality goals of your most important stakeholders, since they will influence fundamental architectural decisions.\nMake sure to be very concrete about these qualities, avoid buzzwords.\nIf you as an architect do not know how the quality of your work will be judged..."
+              ],
+              "images": []
+            },
+            {
+              "label": "Form",
+              "markdown": [
+                "A table with quality goals and concrete scenarios, ordered by priorities"
+              ],
+              "images": []
+            }
+          ],
+          "body": [],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "stakeholders",
+          "title": "Stakeholders",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": "Contents",
+              "markdown": [
+                "Explicit overview of stakeholders of the system, i.e. all person, roles or organizations that",
+                "- should know the architecture\n- have to be convinced of the architecture\n- have to work with the architecture or with code\n- need the documentation of the architecture for their work\n- have to come up with decisions about the system or its development"
+              ],
+              "images": []
+            },
+            {
+              "label": "Motivation",
+              "markdown": [
+                "You should know all parties involved in development of the system or affected by the system.\nOtherwise, you may get nasty surprises later in the development process.\nThese stakeholders determine the extent and the level of detail of your work and its results."
+              ],
+              "images": []
+            },
+            {
+              "label": "Form",
+              "markdown": [
+                "Table with role names, person names, and their expectations with respect to the architecture and its documentation."
+              ],
+              "images": []
+            }
+          ],
+          "body": [
+            "| Role/Name | Contact | Expectations |\n| --- | --- | --- |\n| *<Role-1>* | *<Contact-1>* | *<Expectation-1>* |\n| *<Role-2>* | *<Contact-2>* | *<Expectation-2>* |"
+          ],
+          "children": []
+        }
+      ],
+      "number": 1,
+      "sourceFile": "01_introduction_and_goals.adoc"
+    },
+    {
+      "level": 2,
+      "id": "architecture-constraints",
+      "title": "Architecture Constraints",
+      "anchor": "section-architecture-constraints",
+      "guidance": [
+        {
+          "label": "Contents",
+          "markdown": [
+            "Any requirement that constraints software architects in their freedom of design and implementation decisions or decision about the development process. These constraints sometimes go beyond individual systems and are valid for whole organizations and companies."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "Architects should know exactly where they are free in their design decisions and where they must adhere to constraints.\nConstraints must always be dealt with; they may be negotiable, though."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "Simple tables of constraints with explanations.\nIf needed you can subdivide them into\ntechnical constraints, organizational and political constraints and\nconventions (e.g. programming or versioning guidelines, documentation or naming conventions)"
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Architecture Constraints](https://docs.arc42.org/section-2/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [],
+      "number": 2,
+      "sourceFile": "02_architecture_constraints.adoc"
+    },
+    {
+      "level": 2,
+      "id": "context-and-scope",
+      "title": "Context and Scope",
+      "anchor": "section-context-and-scope",
+      "guidance": [
+        {
+          "label": "Contents",
+          "markdown": [
+            "Context and scope - as the name suggests - delimits your system (i.e. your scope) from all its communication partners\n(neighboring systems and users, i.e. the context of your system). It thereby specifies the external interfaces.",
+            "If necessary, differentiate the business context (domain specific inputs and outputs) from the technical context (channels, protocols, hardware)."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "The domain interfaces and technical interfaces to communication partners are among your system's most critical aspects. Make sure that you completely understand them."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "Various options:",
+            "- Context diagrams\n- Lists of communication partners and their interfaces."
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Context and Scope](https://docs.arc42.org/section-3/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [
+        {
+          "level": 3,
+          "id": "business-context",
+          "title": "Business Context",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": "Contents",
+              "markdown": [
+                "Specification of **all** communication partners (users, IT-systems, ...) with explanations of domain specific inputs and outputs or interfaces.\nOptionally you can add domain specific formats or communication protocols."
+              ],
+              "images": []
+            },
+            {
+              "label": "Motivation",
+              "markdown": [
+                "All stakeholders should understand which data are exchanged with the environment of the system."
+              ],
+              "images": []
+            },
+            {
+              "label": "Form",
+              "markdown": [
+                "All kinds of diagrams that show the system as a black box and specify the domain interfaces to communication partners.",
+                "Alternatively (or additionally) you can use a table.\nThe title of the table is the name of your system, the three columns contain the name of the communication partner, the inputs, and the outputs."
+              ],
+              "images": []
+            }
+          ],
+          "body": [
+            "**<Diagram or Table>**",
+            "**<optionally: Explanation of external domain interfaces>**"
+          ],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "technical-context",
+          "title": "Technical Context",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": "Contents",
+              "markdown": [
+                "Technical interfaces (channels and transmission media) linking your system to its environment. In addition a mapping of domain specific input/output to the channels, i.e. an explanation which I/O uses which channel."
+              ],
+              "images": []
+            },
+            {
+              "label": "Motivation",
+              "markdown": [
+                "Many stakeholders make architectural decision based on the technical interfaces between the system and its context. Especially infrastructure or hardware designers decide these technical interfaces."
+              ],
+              "images": []
+            },
+            {
+              "label": "Form",
+              "markdown": [
+                "E.g. UML deployment diagram describing channels to neighboring systems,\ntogether with a mapping table showing the relationships between channels and input/output."
+              ],
+              "images": []
+            }
+          ],
+          "body": [
+            "**<Diagram or Table>**",
+            "**<optionally: Explanation of technical interfaces>**",
+            "**<Mapping Input/Output to Channels>**"
+          ],
+          "children": []
+        }
+      ],
+      "number": 3,
+      "sourceFile": "03_context_and_scope.adoc"
+    },
+    {
+      "level": 2,
+      "id": "solution-strategy",
+      "title": "Solution Strategy",
+      "anchor": "section-solution-strategy",
+      "guidance": [
+        {
+          "label": "Contents",
+          "markdown": [
+            "A short summary and explanation of the fundamental decisions and solution strategies, that shape system architecture. It includes",
+            "- technology decisions\n- decisions about the top-level decomposition of the system, e.g. usage of an architectural pattern or design pattern\n- decisions on how to achieve key quality goals\n- relevant organizational decisions, e.g. selecting a development process or delegating certain tasks to third parties."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "These decisions form the cornerstones for your architecture. They are the foundation for many other detailed decisions or implementation rules."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "Keep the explanations of such key decisions short.",
+            "Motivate what was decided and why it was decided that way,\nbased upon problem statement, quality goals and key constraints.\nRefer to details in the following sections."
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Solution Strategy](https://docs.arc42.org/section-4/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [],
+      "number": 4,
+      "sourceFile": "04_solution_strategy.adoc"
+    },
+    {
+      "level": 2,
+      "id": "building-block-view",
+      "title": "Building Block View",
+      "anchor": "section-building-block-view",
+      "guidance": [
+        {
+          "label": "Content",
+          "markdown": [
+            "The building block view shows the static decomposition of the system into building blocks (modules, components, subsystems, classes, interfaces, packages, libraries, frameworks, layers, partitions, tiers, functions, macros, operations, data structures, ...) as well as their dependencies (relationships, associations, ...)",
+            "This view is mandatory for every architecture documentation.\nIn analogy to a house this is the *floor plan*."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "Maintain an overview of your source code by making its structure understandable through\nabstraction.",
+            "This allows you to communicate with your stakeholder on an abstract level without disclosing implementation details."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "The building block view is a hierarchical collection of black boxes and white boxes\n(see figure below) and their descriptions.",
+            "![Hierarchy of building blocks](05_building_blocks-EN.png)",
+            "**Level 1** is the white box description of the overall system together with black\nbox descriptions of all contained building blocks.",
+            "**Level 2** zooms into some building blocks of level 1.\nThus it contains the white box description of selected building blocks of level 1, together with black box descriptions of their internal building blocks.",
+            "**Level 3** zooms into selected building blocks of level 2, and so on."
+          ],
+          "images": [
+            {
+              "path": "05_building_blocks-EN.png",
+              "alt": "Hierarchy of building blocks"
+            }
+          ]
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Building Block View](https://docs.arc42.org/section-5/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [
+        {
+          "level": 3,
+          "id": "whitebox-overall-system",
+          "title": "Whitebox Overall System",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": null,
+              "markdown": [
+                "Here you describe the decomposition of the overall system using the following white box template. It contains",
+                "- an overview diagram\n - a motivation for the decomposition\n - black box descriptions of the contained building blocks. For these we offer you alternatives:",
+                "- use *one* table for a short and pragmatic overview of all contained building blocks and their interfaces\n     - use a list of black box descriptions of the building blocks according to the black box template (see below).\n   Depending on your choice of tool this list could be sub-chapters (in text files), sub-pages (in a Wiki) or nested elements (in a modeling tool).",
+                "- (optional:) important interfaces, that are not explained in the black box templates of a building block, but are very important for understanding the white box.\nSince there are so many ways to specify interfaces why do not provide a specific template for them.\n In the worst case you have to specify and describe syntax, semantics, protocols, error handling,\n restrictions, versions, qualities, necessary compatibilities and many things more.\nIn the best case you will get away with examples or simple signatures.",
+                "Insert your explanations of black boxes from level 1:",
+                "If you use tabular form you will only describe your black boxes with name and\nresponsibility according to the following schema:",
+                "| **Name** | **Responsibility** |\n| --- | --- |\n| *<black box 1>* | *<Text>* |\n| *<black box 2>* | *<Text>* |",
+                "If you use a list of black box descriptions then you fill in a separate black box template for every important building block .\nIts headline is the name of the black box."
+              ],
+              "images": []
+            }
+          ],
+          "body": [
+            "***<Overview Diagram>***",
+            "**Motivation**",
+            "*<text explanation>*",
+            "**Contained Building Blocks**\n*<Description of contained building block (black boxes)>*",
+            "**Important Interfaces**\n*<Description of important interfaces>*"
+          ],
+          "children": [
+            {
+              "level": 4,
+              "id": "name-black-box-1",
+              "title": "<Name black box 1>",
+              "anchor": null,
+              "guidance": [
+                {
+                  "label": null,
+                  "markdown": [
+                    "Here you describe <black box 1>\naccording the the following black box template:",
+                    "- Purpose/Responsibility\n- Interface(s), when they are not extracted as separate paragraphs. This interfaces may include qualities and performance characteristics.\n- (Optional) Quality-/Performance characteristics of the black box, e.g.availability, run time behavior, ....\n- (Optional) directory/file location\n- (Optional) Fulfilled requirements (if you need traceability to requirements).\n- (Optional) Open issues/problems/risks"
+                  ],
+                  "images": []
+                }
+              ],
+              "body": [
+                "*<Purpose/Responsibility>*",
+                "*<Interface(s)>*",
+                "*<(Optional) Quality/Performance Characteristics>*",
+                "*<(Optional) Directory/File Location>*",
+                "*<(Optional) Fulfilled Requirements>*",
+                "*<(optional) Open Issues/Problems/Risks>*"
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "name-black-box-2",
+              "title": "<Name black box 2>",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<black box template>*"
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "name-black-box-n",
+              "title": "<Name black box n>",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<black box template>*"
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "name-interface-1",
+              "title": "<Name interface 1>",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "..."
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "name-interface-m",
+              "title": "<Name interface m>",
+              "anchor": null,
+              "guidance": [],
+              "body": [],
+              "children": []
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "id": "level-2",
+          "title": "Level 2",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": null,
+              "markdown": [
+                "Here you can specify the inner structure of (some) building blocks from level 1 as white boxes.",
+                "You have to decide which building blocks of your system are important enough to justify such a detailed description.\nPlease prefer relevance over completeness. Specify important, surprising, risky, complex or volatile building blocks.\nLeave out normal, simple, boring or standardized parts of your system"
+              ],
+              "images": []
+            }
+          ],
+          "body": [],
+          "children": [
+            {
+              "level": 4,
+              "id": "white-box-building-block-1",
+              "title": "White Box *<building block 1>*",
+              "anchor": null,
+              "guidance": [
+                {
+                  "label": null,
+                  "markdown": [
+                    "...describes the internal structure of *building block 1*."
+                  ],
+                  "images": []
+                }
+              ],
+              "body": [
+                "*<white box template>*"
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "white-box-building-block-2",
+              "title": "White Box *<building block 2>*",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<white box template>*",
+                "..."
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "white-box-building-block-m",
+              "title": "White Box *<building block m>*",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<white box template>*"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "id": "level-3",
+          "title": "Level 3",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": null,
+              "markdown": [
+                "Here you can specify the inner structure of (some) building blocks from level 2 as white boxes.",
+                "When you need more detailed levels of your architecture please copy this\npart of arc42 for additional levels."
+              ],
+              "images": []
+            }
+          ],
+          "body": [],
+          "children": [
+            {
+              "level": 4,
+              "id": "white-box-building-block-x-1",
+              "title": "White Box <*building block x.1*>",
+              "anchor": null,
+              "guidance": [
+                {
+                  "label": null,
+                  "markdown": [
+                    "Specifies the internal structure of *building block x.1*."
+                  ],
+                  "images": []
+                }
+              ],
+              "body": [
+                "*<white box template>*"
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "white-box-building-block-x-2",
+              "title": "White Box <*building block x.2*>",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<white box template>*"
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "white-box-building-block-y-1",
+              "title": "White Box <*building block y.1*>",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<white box template>*"
+              ],
+              "children": []
+            }
+          ]
+        }
+      ],
+      "number": 5,
+      "sourceFile": "05_building_block_view.adoc"
+    },
+    {
+      "level": 2,
+      "id": "runtime-view",
+      "title": "Runtime View",
+      "anchor": "section-runtime-view",
+      "guidance": [
+        {
+          "label": "Contents",
+          "markdown": [
+            "The runtime view describes concrete behavior and interactions of the system’s building blocks in form of scenarios from the following areas:",
+            "- important use cases or features: how do building blocks execute them?\n- interactions at critical external interfaces: how do building blocks cooperate with users and neighboring systems?\n- operation and administration: launch, start-up, stop\n- error and exception scenarios",
+            "Remark: The main criterion for the choice of possible scenarios (sequences, workflows) is their **architectural relevance**. It is **not** important to describe a large number of scenarios. You should rather document a representative selection."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "You should understand how (instances of) building blocks of your system perform their job and communicate at runtime.\nYou will mainly capture scenarios in your documentation to communicate your architecture to stakeholders that are less willing or able to read and understand the static models (building block view, deployment view)."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "There are many notations for describing scenarios, e.g.",
+            "- numbered list of steps (in natural language)\n- activity diagrams or flow charts\n- sequence diagrams\n- BPMN or EPCs (event process chains)\n- state machines\n- ..."
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Runtime View](https://docs.arc42.org/section-6/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [
+        {
+          "level": 3,
+          "id": "runtime-scenario-1",
+          "title": "<Runtime Scenario 1>",
+          "anchor": null,
+          "guidance": [],
+          "body": [
+            "- *<insert runtime diagram or textual description of the scenario>*\n- _<insert description of the notable aspects of the interactions between the\nbuilding block instances depicted in this diagram.>_"
+          ],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "runtime-scenario-2",
+          "title": "<Runtime Scenario 2>",
+          "anchor": null,
+          "guidance": [],
+          "body": [],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "",
+          "title": "...",
+          "anchor": null,
+          "guidance": [],
+          "body": [],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "runtime-scenario-n",
+          "title": "<Runtime Scenario n>",
+          "anchor": null,
+          "guidance": [],
+          "body": [],
+          "children": []
+        }
+      ],
+      "number": 6,
+      "sourceFile": "06_runtime_view.adoc"
+    },
+    {
+      "level": 2,
+      "id": "deployment-view",
+      "title": "Deployment View",
+      "anchor": "section-deployment-view",
+      "guidance": [
+        {
+          "label": "Content",
+          "markdown": [
+            "The deployment view describes:",
+            "1. technical infrastructure used to execute your system, with infrastructure elements like geographical locations, environments, computers, processors, channels and net topologies as well as other infrastructure elements and",
+            "2. mapping of (software) building blocks to that infrastructure elements.",
+            "Often systems are executed in different environments, e.g. development environment, test environment, production environment. In such cases you should document all relevant environments.",
+            "Especially document a deployment view if your software is executed as distributed system with more than one computer, processor, server or container or when you design and construct your own hardware processors and chips.",
+            "From a software perspective it is sufficient to capture only those elements of an infrastructure that are needed to show a deployment of your building blocks. Hardware architects can go beyond that and describe an infrastructure to any level of detail they need to capture."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "Software does not run without hardware.\nThis underlying infrastructure can and will influence a system and/or some\ncross-cutting concepts. Therefore, there is a need to know the infrastructure."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "Maybe a highest level deployment diagram is already contained in section 3.2. as\ntechnical context with your own infrastructure as ONE black box. In this section one can\nzoom into this black box using additional deployment diagrams:",
+            "- UML offers deployment diagrams to express that view. Use it, probably with nested diagrams,\nwhen your infrastructure is more complex.\n- When your (hardware) stakeholders prefer other kinds of diagrams rather than a deployment diagram, let them use any kind that is able to show nodes and channels of the infrastructure."
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Deployment View](https://docs.arc42.org/section-7/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [
+        {
+          "level": 3,
+          "id": "infrastructure-level-1",
+          "title": "Infrastructure Level 1",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": null,
+              "markdown": [
+                "Describe (usually in a combination of diagrams, tables, and text):",
+                "- distribution of a system to multiple locations, environments, computers, processors, .., as well as physical connections between them\n- important justifications or motivations for this deployment structure\n- quality and/or performance features of this infrastructure\n- mapping of software artifacts to elements of this infrastructure",
+                "For multiple environments or alternative deployments please copy and adapt this section of arc42 for all relevant environments."
+              ],
+              "images": []
+            }
+          ],
+          "body": [
+            "***<Overview Diagram>***",
+            "**Motivation**",
+            "*<explanation in text form>*",
+            "**Quality and/or Performance Features**",
+            "*<explanation in text form>*",
+            "**Mapping of Building Blocks to Infrastructure**\n*<description of the mapping>*"
+          ],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "infrastructure-level-2",
+          "title": "Infrastructure Level 2",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": null,
+              "markdown": [
+                "Here you can include the internal structure of (some) infrastructure elements from level 1.",
+                "Please copy the structure from level 1 for each selected element."
+              ],
+              "images": []
+            }
+          ],
+          "body": [],
+          "children": [
+            {
+              "level": 4,
+              "id": "infrastructure-element-1",
+              "title": "*<Infrastructure Element 1>*",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<diagram + explanation>*"
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "infrastructure-element-2",
+              "title": "*<Infrastructure Element 2>*",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<diagram + explanation>*",
+                "..."
+              ],
+              "children": []
+            },
+            {
+              "level": 4,
+              "id": "infrastructure-element-n",
+              "title": "*<Infrastructure Element n>*",
+              "anchor": null,
+              "guidance": [],
+              "body": [
+                "*<diagram + explanation>*"
+              ],
+              "children": []
+            }
+          ]
+        }
+      ],
+      "number": 7,
+      "sourceFile": "07_deployment_view.adoc"
+    },
+    {
+      "level": 2,
+      "id": "concepts",
+      "title": "Cross-cutting Concepts",
+      "anchor": "section-concepts",
+      "guidance": [
+        {
+          "label": "Content",
+          "markdown": [
+            "This section describes crosscutting concepts (practices, patterns, regulations or solution ideas).\nSuch concepts are often related to multiple building blocks.\nThey may include many different topics, such as the topics shown in the following diagram:",
+            "![Possible topics for crosscutting concepts](08-concepts-EN.drawio.png)"
+          ],
+          "images": [
+            {
+              "path": "08-concepts-EN.drawio.png",
+              "alt": "Possible topics for crosscutting concepts"
+            }
+          ]
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "Concepts form the basis for *conceptual integrity* (consistency, homogeneity) of the architecture.\nThus, they are an important contribution to achieve inner qualities of your system.",
+            "This is the place in the template that we provided for a cohesive specification of such concepts.",
+            "Many of these concepts relate to or influence several of your building blocks."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "The form can be varied:",
+            "- concept papers with any kind of structure\n- example implementations,especially for technical concepts\n- cross-cutting model excerpts or scenarios using notations of the architecture views"
+          ],
+          "images": []
+        },
+        {
+          "label": "Structure",
+          "markdown": [
+            "Pick **only** the most-needed topics for your system and assign each a level-2 heading in this section (e.g. 8.1, 8.2 etc).",
+            "DO NOT ATTEMPT to cover all of the topics of the aforementioned diagram."
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "Some topics within systems often concern multiple building blocks, hardware elements or development processes.\nIt might be easier to communicate or document such *cross-cutting* topics at a central location, instead of repeating them in the description of the concerned building blocks, hardware elements or development processes.",
+            "Certain concepts might concern **all** elements of a system, others might only be relevant for a few.\nIn the diagram above, logging concerns all three components, whereas security is relevant only for two components.",
+            "See [Concepts](https://docs.arc42.org/section-8/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [
+        {
+          "level": 3,
+          "id": "concept-1",
+          "title": "*<Concept 1>*",
+          "anchor": null,
+          "guidance": [],
+          "body": [
+            "*<explanation>*"
+          ],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "concept-2",
+          "title": "*<Concept 2>*",
+          "anchor": null,
+          "guidance": [],
+          "body": [
+            "*<explanation>*",
+            "..."
+          ],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "concept-n",
+          "title": "*<Concept n>*",
+          "anchor": null,
+          "guidance": [],
+          "body": [
+            "*<explanation>*"
+          ],
+          "children": []
+        }
+      ],
+      "number": 8,
+      "sourceFile": "08_concepts.adoc"
+    },
+    {
+      "level": 2,
+      "id": "architecture-decisions",
+      "title": "Architecture Decisions",
+      "anchor": "section-design-decisions",
+      "guidance": [
+        {
+          "label": "Contents",
+          "markdown": [
+            "Important, expensive, large scale or risky architecture decisions including rationales.\nWith \"decisions\" we mean selecting one alternative based on given criteria.",
+            "Please use your judgement to decide whether an architectural decision should be documented\nhere in this central section or whether you better document it locally\n(e.g. within the white box template of one building block).",
+            "Avoid redundancy.\nRefer to section 4, where you already captured the most important decisions of your architecture."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "Stakeholders of your system should be able to comprehend and retrace your decisions."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "Various options:",
+            "- ADR ([Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)) for every important decision\n- List or table, ordered by importance and consequences or:\n- more detailed in form of separate sections per decision"
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Architecture Decisions](https://docs.arc42.org/section-9/) in the arc42 documentation.\nThere you will find links and examples about ADR."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [],
+      "number": 9,
+      "sourceFile": "09_architecture_decisions.adoc"
+    },
+    {
+      "level": 2,
+      "id": "quality-requirements",
+      "title": "Quality Requirements",
+      "anchor": "section-quality-scenarios",
+      "guidance": [
+        {
+          "label": "Content",
+          "markdown": [
+            "This section contains all relevant quality requirements.",
+            "The most important of these requirements  have already been described in section 1.2. (quality goals), therefore they should only be referenced here.\nIn this section 10 you should also capture quality requirements with lesser importance, which will not create high risks when they are not fully achieved (but might be *nice-to-have*)."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "Since quality requirements will have a lot of influence on architectural decisions you should know  what qualities are really important for your stakeholders, in a specific and measurable way."
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "- See [Quality Requirements](https://docs.arc42.org/section-10/) in the arc42 documentation.\n- See the extensive [Q42 quality model on https://quality.arc42.org](https://quality.arc42.org)."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [
+        {
+          "level": 3,
+          "id": "quality-requirements-overview",
+          "title": "Quality Requirements Overview",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": "Content",
+              "markdown": [
+                "An overview or summary of quality requirements."
+              ],
+              "images": []
+            },
+            {
+              "label": "Motivation",
+              "markdown": [
+                "Often we encounter dozens (or even hundreds) of detailed quality requirements.\nIn this overview section you should try to summarize, e.g. by describing categories or topics (as suggested by [ISO 25010:2023](https://www.iso.org/obp/ui/#iso:std:iso-iec:25010:ed-2:v1:en) or [Q42](https://quality.arc42.org))",
+                "If these summary descriptions are already precise, specific enough and measurable, you may skip section 10.2."
+              ],
+              "images": []
+            },
+            {
+              "label": "Form",
+              "markdown": [
+                "Use a simple table in which each line contains a category or topic and a short description of the quality requirement.\nAlternatively, you may use a mindmap to structure these quality requirements.\nIn literature, the idea of a *quality attribute tree* has also been described, which puts the generic term \"quality\" as the root and uses a tree-like refinement of the term \"quality\".\n[Bass+21] introduced the term \"Quality Attribute Utility Tree\" for this purpose."
+              ],
+              "images": []
+            }
+          ],
+          "body": [],
+          "children": []
+        },
+        {
+          "level": 3,
+          "id": "quality-scenarios",
+          "title": "Quality Scenarios",
+          "anchor": null,
+          "guidance": [
+            {
+              "label": "Content",
+              "markdown": [
+                "Quality scenarios make quality requirements concrete and allow to decide whether they are fulfilled (in the sense of acceptance criteria).\nEnsure that your scenarios are specific and measurable.",
+                "Two kinds of scenarios are especially useful:",
+                "- *Usage scenarios* (also called application scenarios or use case scenarios) describe the system’s runtime reaction to a certain stimulus.\nThis also includes scenarios that describe the system’s efficiency or performance.\nExample: The system reacts to a user’s request within one second.\n- *Change scenarios* describe the desired effect of a modification or extension of the system or of its immediate environment.\nExample: Additional functionality is implemented or requirements for a quality attribute change, and the effort or duration of the change is measured."
+              ],
+              "images": []
+            },
+            {
+              "label": "Form",
+              "markdown": [
+                "Typical information for detailed scenarios include the following:",
+                "In short form (favoured in the Q42 model):",
+                "- **Context/Background**: What kind of system or component, what is the envirionment or situation?\n- **Source/Stimulus**: Who or what initiates or triggers a behaviour, reaction or action.\n- **Metric/Acceptance Criteria**: A response including a *measure* or *metric*",
+                "The long form of scenarios (favoured by the SEI and [Bass+21]) is more detailed and includes the following information:",
+                "- **Scenario ID**: A unique identifier for the scenario.\n- **Scenario Name**: A short, descriptive name for the scenario.\n- **Source**: The entity (user, system, or event) that initiates the scenario.\n- **Stimulus**: The triggering event or condition the system must address.\n- **Environment**: The operational context or condition under which the system experiences the stimulus.\n- **Artifact**: The building-blocks or other elements of the system affected by the stimulus.\n- **Response**: The outcome or behavior the system exhibits in reaction to the stimulus.\n- **Response Measure**: The criteria or metric by which the system’s response is evaluated."
+              ],
+              "images": []
+            },
+            {
+              "label": "Examples",
+              "markdown": [
+                "See [the Q42 quality model website](https://quality.arc42.org) for detailed examples of quality requirements."
+              ],
+              "images": []
+            },
+            {
+              "label": "Further Information",
+              "markdown": [
+                "- Len Bass, Paul Clements, Rick Kazman: \"Software Architecture in Practice\", 4th Edition, Addison-Wesley, 2021."
+              ],
+              "images": []
+            }
+          ],
+          "body": [],
+          "children": []
+        }
+      ],
+      "number": 10,
+      "sourceFile": "10_quality_requirements.adoc"
+    },
+    {
+      "level": 2,
+      "id": "technical-risks",
+      "title": "Risks and Technical Debts",
+      "anchor": "section-technical-risks",
+      "guidance": [
+        {
+          "label": "Contents",
+          "markdown": [
+            "A list of identified technical risks or technical debts, ordered by priority"
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "“Risk management is project management for grown-ups” (Tim Lister, Atlantic Systems Guild.)",
+            "This should be your motto for systematic detection and evaluation of risks and technical debts in the architecture, which will be needed by management stakeholders (e.g. project managers, product owners) as part of the overall risk analysis and measurement planning."
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "List of risks and/or technical debts, probably including suggested measures to minimize, mitigate or avoid risks or reduce technical debts."
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Risks and Technical Debt](https://docs.arc42.org/section-11/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [],
+      "children": [],
+      "number": 11,
+      "sourceFile": "11_technical_risks.adoc"
+    },
+    {
+      "level": 2,
+      "id": "glossary",
+      "title": "Glossary",
+      "anchor": "section-glossary",
+      "guidance": [
+        {
+          "label": "Contents",
+          "markdown": [
+            "The most important domain and technical terms that your stakeholders use when discussing the system.",
+            "You can also see the glossary as source for translations if you work in multi-language teams."
+          ],
+          "images": []
+        },
+        {
+          "label": "Motivation",
+          "markdown": [
+            "You should clearly define your terms, so that all stakeholders",
+            "- have an identical understanding of these terms\n- do not use synonyms and homonyms"
+          ],
+          "images": []
+        },
+        {
+          "label": "Form",
+          "markdown": [
+            "A table with columns <Term> and <Definition>.",
+            "Potentially more columns in case you need translations."
+          ],
+          "images": []
+        },
+        {
+          "label": "Further Information",
+          "markdown": [
+            "See [Glossary](https://docs.arc42.org/section-12/) in the arc42 documentation."
+          ],
+          "images": []
+        }
+      ],
+      "body": [
+        "| Term | Definition |\n| --- | --- |\n| <Term-1> | <definition-1> |\n| <Term-2> | <definition-2> |"
+      ],
+      "children": [],
+      "number": 12,
+      "sourceFile": "12_glossary.adoc"
+    }
+  ]
+}

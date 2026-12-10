@@ -1,0 +1,68 @@
+# arc42 / req42 sections for GSD's pull-request bodies.
+#
+# GSD is the one target whose document structure we cannot change: its
+# templates live in the runtime's global install directory — ~/.claude/gsd-core/
+# for Claude Code, rewritten per runtime by GSD's installer — and no resolution
+# stack, config key or plugin surface reaches them.
+#
+# What GSD *does* offer is `ship.pr_body_sections` in `.planning/config.json` —
+# project-scoped, and described in its own docs as the way to add sections
+# "without editing GSD workflow files". So this adapter buys traceability
+# rather than structure: the PR says which parts of arc42 and req42 a change
+# touched, even though the planning documents keep GSD's own shape.
+#
+# Notably, three of the four sections GSD itself recommends at onboarding are
+# already req42-shaped — Stakeholder Review (req42 §2), Risks & Dependencies
+# (req42 §12) and Success Metrics (req42 §1, whose PAM notation is Purpose,
+# Advantage, *Metric*). These are those sections, properly anchored.
+#
+# There are no `plain` / `with-help` styles here. Everywhere else the guidance
+# is read by an agent; this text lands in a pull request that people read, so
+# it stays terse in every case.
+#
+#   source     pulls content from a heading in a GSD planning artifact,
+#              with `||` as an alternative chain
+#   checklist  generates one bullet per referenced section, used when the
+#              source yields nothing
+#   fallback   a literal alternative, for sections with nothing to generate
+#   enabled    false means GSD writes the section into config but leaves it
+#              out of the PR until someone turns it on
+
+bundle: arc42-req42
+
+instructionLabels:
+  - Contents
+  - Content
+
+sections:
+  - heading: Architecture Impact (arc42)
+    enabled: true
+    source: "PLAN.md ## Architecture Decisions || SPEC.md ## Architecture Decisions"
+    checklist: [arc42:5, arc42:6, arc42:7, arc42:8, arc42:9]
+    note: Which parts of the architecture this change touched, and what was decided.
+
+  - heading: Quality Requirements (req42)
+    enabled: true
+    source: "REQUIREMENTS.md ## Quality Requirements || PLAN.md ## Quality Requirements"
+    fallback: "- No quality requirement affected by this change."
+    note: Which quality requirements the change affects — GSD's Verification section reports whether tests passed, not which qualities were at stake.
+
+  - heading: Risks & Assumptions (req42)
+    enabled: true
+    source: "PLAN.md ## Risks || PLAN.md ## Assumptions"
+    fallback: "- Risks: none identified.\n- Assumptions: none taken."
+    note: GSD recommends a Risks & Dependencies section at onboarding; this is that section, anchored in req42 section 12.
+
+  # Seeded but off by default: these matter at milestone level more than on a
+  # single phase PR. Flip `enabled` to true where the team wants them.
+  - heading: Business Goal & Metric (req42)
+    enabled: false
+    source: "REQUIREMENTS.md ## Business Goals"
+    fallback: "- Goal served: —\n- Metric moved: —"
+    note: req42 states goals as PAM — Purpose, Advantage, Metric — which is what GSD's recommended Success Metrics section is asking for.
+
+  - heading: Stakeholders (req42)
+    enabled: false
+    source: "REQUIREMENTS.md ## Stakeholder"
+    template: "- Affected stakeholders for {phase_name}: —\n- Approval needed from: —"
+    note: GSD recommends a Stakeholder Review & Approval section at onboarding; req42 section 2 is where that list comes from.

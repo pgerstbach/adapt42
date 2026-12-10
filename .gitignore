@@ -1,0 +1,12 @@
+node_modules/
+.tmp/
+*.tsbuildinfo
+
+# Sparse upstream checkouts, created by `npm run sync` and `npm run sync:refs`.
+.upstream/
+
+# macOS Finder metadata.
+.DS_Store
+
+# Personal Claude Code settings, not shared.
+.claude/settings.local.json

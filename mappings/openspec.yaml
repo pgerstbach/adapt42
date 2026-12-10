@@ -1,0 +1,91 @@
+# Which arc42 / req42 sections feed which OpenSpec artifact, and what the agent
+# is told about each.
+#
+# This file holds the methodology decisions — change it to argue about where a
+# section belongs. The code in src/ only executes what is declared here.
+#
+# Section references are written "<family>:<number>", e.g. "arc42:5" for
+# arc42 section 5 (Building Block View). Numbers follow the upstream
+# numbering, 1 to 12. Order matters: it is the order in the generated file.
+#
+#   structure     the section becomes headings in the artifact's template
+#   guidanceOnly  the section's guidance reaches the agent, but adds no headings
+#   fixedTemplate the artifact keeps a given skeleton, because OpenSpec parses it
+#   instruction   the prompt for the agent, as a Markdown file
+#
+# An instruction file marks where upstream guidance goes with {{structure}} and
+# {{guidanceOnly}}, each on a line of its own and in a paragraph of its own.
+# When there is nothing to insert — always in the plain style — the whole
+# paragraph holding the placeholder is dropped, so its lead-in belongs there too.
+
+# A style is a set of enabled golden-master features, the same idea as
+# `templateStyles` in arc42-generator's buildconfig.groovy. Each style is built
+# into its own installable folder, so a project picks one at install time.
+#
+#   with-help  carries arc42/req42's own explanation of every section
+#   plain      structure only — a much smaller prompt, for teams that already
+#              know arc42 or run models with a tight context window
+styles:
+  - name: with-help
+    schema: arc42-req42
+    features: [help]
+    description: arc42 and req42 structured workflow - proposal (req42) → specs → design (arc42) → tasks
+
+  - name: plain
+    schema: arc42-req42-plain
+    features: []
+    description: arc42 and req42 structure without the upstream guidance - proposal (req42) → specs → design (arc42) → tasks
+
+# Upstream groups its help text under labels. These reach the agent;
+# everything else is dropped. "Motivation" explains to a human why a section
+# exists, "Further Information" is only links back to the docs site — neither
+# helps an agent write the document.
+instructionLabels:
+  - Contents
+  - Content
+  - Form
+  - Structure
+  - Examples
+  - Notations/Tools
+
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Why the change is needed, who is affected, and what is in scope (req42)
+    instruction: openspec/instructions/proposal.md
+    requires: []
+    structure: [req42:1, req42:2, req42:3]
+    guidanceOnly: [req42:11]
+
+  - id: specs
+    generates: specs/**/*.md
+    description: Behaviour contracts as OpenSpec delta specs, informed by req42 quality requirements
+    instruction: openspec/instructions/specs.md
+    requires: [proposal]
+    # OpenSpec parses delta specs to drive archiving and spec sync, so the
+    # skeleton is fixed. req42 and arc42 contribute guidance instead.
+    fixedTemplate: openspec/templates/spec.md
+    guidanceOnly: [req42:6, req42:7, arc42:10]
+
+  - id: design
+    generates: design.md
+    description: Technical design structured along the arc42 sections a change actually touches
+    instruction: openspec/instructions/design.md
+    requires: [proposal]
+    structure: [arc42:3, arc42:4, arc42:5, arc42:6, arc42:7, arc42:8, arc42:9]
+    guidanceOnly: [arc42:2, arc42:11]
+
+  - id: tasks
+    generates: tasks.md
+    description: Implementation checklist
+    instruction: openspec/instructions/tasks.md
+    requires: [specs, design]
+    # OpenSpec parses the checkboxes to track apply progress.
+    fixedTemplate: openspec/templates/tasks.md
+
+# What must exist before implementation starts. OpenSpec counts the checkboxes
+# in `tracks` to report apply progress.
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: openspec/instructions/apply.md

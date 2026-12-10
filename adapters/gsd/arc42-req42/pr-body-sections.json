@@ -1,0 +1,32 @@
+[
+  {
+    "heading": "Architecture Impact (arc42)",
+    "enabled": true,
+    "source": "PLAN.md ## Architecture Decisions || SPEC.md ## Architecture Decisions",
+    "fallback": "- §5 Building Block View: —\n- §6 Runtime View: —\n- §7 Deployment View: —\n- §8 Cross-cutting Concepts: —\n- §9 Architecture Decisions: —"
+  },
+  {
+    "heading": "Quality Requirements (req42)",
+    "enabled": true,
+    "source": "REQUIREMENTS.md ## Quality Requirements || PLAN.md ## Quality Requirements",
+    "fallback": "- No quality requirement affected by this change."
+  },
+  {
+    "heading": "Risks & Assumptions (req42)",
+    "enabled": true,
+    "source": "PLAN.md ## Risks || PLAN.md ## Assumptions",
+    "fallback": "- Risks: none identified.\n- Assumptions: none taken."
+  },
+  {
+    "heading": "Business Goal & Metric (req42)",
+    "enabled": false,
+    "source": "REQUIREMENTS.md ## Business Goals",
+    "fallback": "- Goal served: —\n- Metric moved: —"
+  },
+  {
+    "heading": "Stakeholders (req42)",
+    "enabled": false,
+    "source": "REQUIREMENTS.md ## Stakeholder",
+    "template": "- Affected stakeholders for {phase_name}: —\n- Approval needed from: —"
+  }
+]
